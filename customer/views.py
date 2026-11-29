@@ -248,6 +248,40 @@ def send_message(request, session_id):
             }, status=400)
 
     # =========================================================
+    # 3A. CHAT MESSAGE DATABASE SAVING
+    # =========================================================
+
+    from django.db import transaction
+
+    def save_chat_exchange(user_message, assistant_response):
+
+        try:
+            with transaction.atomic():
+
+                # Save the user's message.
+                ChatMessage.objects.create(
+                    session=session,
+                    role="user",
+                    message=user_message
+                )
+
+                # Save the AI assistant's response.
+                ChatMessage.objects.create(
+                    session=session,
+                    role="assistant",
+                    message=assistant_response
+                )
+
+                # Update the chat session timestamp.
+                session.save(update_fields=["updated_at"])
+
+                print("CHAT EXCHANGE SAVED SUCCESSFULLY.")
+
+        except Exception as exc:
+            print("CHAT MESSAGE DATABASE ERROR:", exc)
+            raise
+
+    # =========================================================
     # 4. CALCULATE DOG AGE
     # =========================================================
 
@@ -277,13 +311,38 @@ def send_message(request, session_id):
             print("DOG AGE ERROR:", exc)
 
     # =========================================================
-    # 5. DO NOT SAVE USER MESSAGE TO DATABASE
+    # 5. AUTOMATICALLY GENERATE CHAT TITLE
     # =========================================================
 
-    # User messages are stored in browser localStorage.
-    # Django only processes the message and generates a response.
-    # Do not create ChatMessage records here.
-    # Do not update session.title using the user's message.
+    # User messages are still stored in browser localStorage.
+    # We only save the chat title in the database.
+    # This allows the sidebar to display a meaningful title
+    # instead of always showing "New Chat".
+
+    current_title = (session.title or "").strip()
+
+    # Only generate a title if this is still a new chat.
+    if current_title.lower() in ("", "new chat"):
+
+        if message:
+            # Use the user's first message as the chat title.
+            # Normalize multiple spaces and line breaks.
+            chat_title = " ".join(message.split())
+
+            # Limit the title to 45 characters.
+            if len(chat_title) > 45:
+                chat_title = chat_title[:42].rstrip() + "..."
+
+        elif image:
+            # Use a default title for image-only conversations.
+            chat_title = "Dog image analysis"
+
+        else:
+            chat_title = "New Chat"
+
+        # Save only the title, not the actual message.
+        session.title = chat_title
+        session.save(update_fields=["title", "updated_at"])
 
     # =========================================================
     # 6. LOAD CONVERSATION HISTORY FROM FRONTEND
@@ -2682,10 +2741,19 @@ numbered steps over dense paragraphs.
         )
 
     # =========================================================
-    # 20. DO NOT SAVE ASSISTANT MESSAGE TO DATABASE
+    # 20. SAVE USER AND ASSISTANT MESSAGES TO DATABASE
     # =========================================================
-    # The frontend stores the assistant response in localStorage.
-    # No ChatMessage record is created.
+
+    user_message_to_save = (
+        message
+        if message
+        else "Please analyze my uploaded dog image."
+    )
+
+    save_chat_exchange(
+        user_message=user_message_to_save,
+        assistant_response=assistant_message
+    )
 
     # =========================================================
     # 21. DO NOT SAVE CHAT TO KNOWLEDGE BASE

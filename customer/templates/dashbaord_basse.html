@@ -469,6 +469,53 @@
     }
 
     /* =====================================================
+       LOGOUT CONFIRMATION MODAL
+    ===================================================== */
+
+    #logout-modal {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 12000 !important;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgba(15, 23, 42, 0.60);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+
+    #logout-modal.logout-modal-open {
+        display: flex !important;
+    }
+
+    #logout-modal-card {
+        width: 100%;
+        max-width: 26rem;
+        background: #fff;
+        border-radius: 1rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        animation: logoutModalIn 180ms ease-out;
+    }
+
+    @keyframes logoutModalIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px) scale(0.98);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #logout-modal-card {
+            animation: none;
+        }
+    }
+
+    /* =====================================================
        INPUTS
     ===================================================== */
 
@@ -813,15 +860,21 @@
                 <span class="sidebar-label">Contact Us</span>
             </a>
 
-            <a
-                href="{% url 'logout' %}"
-                class="sidebar-footer-link flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+            <button
+                type="button"
+                id="logout-button"
+                onclick="window.openLogoutModal()"
+                class="sidebar-footer-link flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+                aria-haspopup="dialog"
+                aria-controls="logout-modal"
             >
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                <svg class="h-5 w-5" fill="none" stroke="currentColor"
+                    stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                 </svg>
                 <span class="sidebar-label">Log out</span>
-            </a>
+            </button>
 
         </div>
     </aside>
@@ -870,6 +923,58 @@
         {% block content %}{% endblock %}
 
     </main>
+
+    <!-- LOGOUT CONFIRMATION MODAL -->
+    <div
+        id="logout-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="logout-modal-title"
+        aria-describedby="logout-modal-description"
+        aria-hidden="true"
+        onclick="if (event.target === this) closeLogoutModal()"
+    >
+        <div id="logout-modal-card" class="overflow-hidden">
+            <div class="p-6 sm:p-7">
+                <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                </div>
+
+                <div class="text-center">
+                    <h2 id="logout-modal-title" class="text-lg font-bold text-slate-900">
+                        Confirm Logout
+                    </h2>
+                    <p id="logout-modal-description" class="mt-2 text-sm leading-6 text-slate-500">
+                        Are you sure you want to log out of We Care Pet Care?
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/70 p-4 sm:flex-row sm:justify-end sm:px-6">
+                <button
+                    type="button"
+                    id="logout-cancel-button"
+                    onclick="closeLogoutModal()"
+                    class="w-full rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 sm:w-auto"
+                >
+                    Cancel
+                </button>
+
+                <a
+                    id="logout-confirm-button"
+                    href="{% url 'logout' %}"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700 sm:w-auto"
+                >
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    Yes, Log Out
+                </a>
+            </div>
+        </div>
+    </div>
 
         <!-- CONTACT US MODAL -->
     <div
@@ -1180,6 +1285,12 @@ function isContactModalOpen() {
     return modal && modal.classList.contains("contact-modal-open");
 }
 
+function isLogoutModalOpen() {
+    const modal = document.getElementById("logout-modal");
+
+    return modal && modal.classList.contains("logout-modal-open");
+}
+
 // Keep body scrolling locked whenever a drawer or modal is open.
 function updateBodyScrollLock() {
     const sidebar = document.getElementById("sidebar");
@@ -1192,7 +1303,8 @@ function updateBodyScrollLock() {
     const shouldLock =
         Boolean(mobileSidebarOpen) ||
         Boolean(isCameraOpen()) ||
-        Boolean(isContactModalOpen());
+        Boolean(isContactModalOpen()) ||
+        Boolean(isLogoutModalOpen());
 
     document.body.style.overflow = shouldLock ? "hidden" : "";
 }
@@ -2327,6 +2439,57 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 // =====================================================
+// LOGOUT CONFIRMATION MODAL
+// =====================================================
+
+let previousLogoutFocus = null;
+
+function openLogoutModal() {
+    const modal = document.getElementById("logout-modal");
+
+    if (!modal || isLogoutModalOpen()) return;
+
+    previousLogoutFocus = document.activeElement;
+
+    // Close the mobile navigation drawer before displaying the dialog.
+    closeMobileSidebar();
+
+    modal.classList.add("logout-modal-open");
+    modal.setAttribute("aria-hidden", "false");
+
+    updateBodyScrollLock();
+
+    const cancelButton = document.getElementById("logout-cancel-button");
+
+    if (cancelButton) {
+        requestAnimationFrame(function() {
+            cancelButton.focus();
+        });
+    }
+}
+
+function closeLogoutModal() {
+    const modal = document.getElementById("logout-modal");
+
+    if (!modal || !isLogoutModalOpen()) return;
+
+    modal.classList.remove("logout-modal-open");
+    modal.setAttribute("aria-hidden", "true");
+
+    updateBodyScrollLock();
+
+    if (
+        previousLogoutFocus &&
+        typeof previousLogoutFocus.focus === "function" &&
+        previousLogoutFocus.isConnected
+    ) {
+        previousLogoutFocus.focus();
+    }
+
+    previousLogoutFocus = null;
+}
+
+// =====================================================
 // CONTACT US MODAL
 // =====================================================
 
@@ -2401,8 +2564,18 @@ function closeContactModal() {
 document.addEventListener("keydown", function(event) {
     if (event.key !== "Escape") return;
 
+    const logoutModal = document.getElementById("logout-modal");
     const contactModal = document.getElementById("contact-modal");
     const cameraModal = document.getElementById("camera-modal");
+
+    if (
+        logoutModal &&
+        logoutModal.classList.contains("logout-modal-open")
+    ) {
+        event.preventDefault();
+        closeLogoutModal();
+        return;
+    }
 
     if (
         contactModal &&
@@ -2424,6 +2597,42 @@ document.addEventListener("keydown", function(event) {
 
     if (!isDesktopSidebar()) {
         closeMobileSidebar();
+    }
+});
+
+// =====================================================
+// LOGOUT MODAL FOCUS TRAP
+// =====================================================
+
+document.addEventListener("keydown", function(event) {
+    if (event.key !== "Tab") return;
+
+    const modal = document.getElementById("logout-modal");
+
+    if (!modal || !modal.classList.contains("logout-modal-open")) {
+        return;
+    }
+
+    const focusable = Array.from(modal.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(function(element) {
+        return element.offsetWidth > 0 || element.offsetHeight > 0;
+    });
+
+    if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+    }
+
+    const firstElement = focusable[0];
+    const lastElement = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
     }
 });
 
@@ -2516,6 +2725,9 @@ window.handleSend = handleSend;
 window.openContactModal = openContactModal;
 window.closeContactModal = closeContactModal;
 
+window.openLogoutModal = openLogoutModal;
+window.closeLogoutModal = closeLogoutModal;
+
 </script>
 
 
@@ -2570,10 +2782,12 @@ window.closeContactModal = closeContactModal;
 
         const camera = document.getElementById("camera-modal");
         const contact = document.getElementById("contact-modal");
+        const logout = document.getElementById("logout-modal");
         const cameraOpen = camera && !camera.classList.contains("hidden");
         const contactOpen = contact && contact.classList.contains("contact-modal-open");
+        const logoutOpen = logout && logout.classList.contains("logout-modal-open");
         document.body.style.overflow =
-            shouldOpen || cameraOpen || contactOpen ? "hidden" : "";
+            shouldOpen || cameraOpen || contactOpen || logoutOpen ? "hidden" : "";
     };
 
     window.closeMobileSidebar = function () {
@@ -2583,6 +2797,59 @@ window.closeContactModal = closeContactModal;
     };
 
     console.log("Sidebar function registered:", typeof window.toggleSidebar);
+})();
+</script>
+
+<!-- INDEPENDENT LOGOUT HANDLER: does not depend on the main dashboard script -->
+<script>
+(function () {
+    "use strict";
+
+    function getLogoutModal() {
+        return document.getElementById("logout-modal");
+    }
+
+    window.openLogoutModal = function () {
+        const modal = getLogoutModal();
+        if (!modal) {
+            console.error("Logout modal #logout-modal was not found.");
+            return;
+        }
+
+        // Close the mobile sidebar if its handler is available.
+        if (typeof window.closeMobileSidebar === "function") {
+            window.closeMobileSidebar();
+        }
+
+        modal.classList.add("logout-modal-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        const cancelButton = document.getElementById("logout-cancel-button");
+        if (cancelButton) cancelButton.focus();
+    };
+
+    window.closeLogoutModal = function () {
+        const modal = getLogoutModal();
+        if (!modal) return;
+
+        modal.classList.remove("logout-modal-open");
+        modal.setAttribute("aria-hidden", "true");
+
+        // Keep scrolling locked if another overlay is still open.
+        const camera = document.getElementById("camera-modal");
+        const contact = document.getElementById("contact-modal");
+        const cameraOpen = camera && !camera.classList.contains("hidden");
+        const contactOpen = contact && contact.classList.contains("contact-modal-open");
+        const sidebar = document.getElementById("sidebar");
+        const sidebarOpen = window.innerWidth < 1024 && sidebar && sidebar.classList.contains("sidebar-visible");
+        document.body.style.overflow = cameraOpen || contactOpen || sidebarOpen ? "hidden" : "";
+
+        const logoutButton = document.getElementById("logout-button");
+        if (logoutButton) logoutButton.focus();
+    };
+
+    console.log("Logout handlers registered:", typeof window.openLogoutModal, typeof window.closeLogoutModal);
 })();
 </script>
 
