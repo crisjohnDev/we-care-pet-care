@@ -94,6 +94,10 @@
             margin-top: 10px;
         }
 
+        /* =========================================
+           DOG ILLUSTRATION
+        ========================================= */
+
         .dog-illustration {
             position: relative;
             width: 100%;
@@ -106,11 +110,36 @@
             animation: dogEntrance .9s cubic-bezier(.2,.8,.2,1) both;
         }
 
+        /* Clickable puppy button */
+
+        .dog-tap-button {
+            display: block;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .dog-tap-button:focus {
+            outline: none;
+        }
+
+        .dog-tap-button:focus-visible {
+            outline: 3px solid #D97706;
+            outline-offset: 5px;
+            border-radius: 24px;
+        }
+
         .dog-illustration svg {
             width: 100%;
             height: 100%;
             overflow: visible;
             display: block;
+            pointer-events: none;
         }
 
         .dog-character {
@@ -144,6 +173,80 @@
             transform-origin: center;
             animation: shadowFloat 3.2s ease-in-out infinite;
         }
+
+        /* =========================================
+           PUPPY GIGGLE ANIMATION
+        ========================================= */
+
+        .dog-illustration.giggling .dog-character {
+            animation: dogGiggle .75s ease-in-out;
+        }
+
+        .dog-illustration.giggling .dog-tail {
+            animation: tailExcited .16s ease-in-out infinite alternate;
+        }
+
+        .dog-illustration.giggling .dog-wave-arm {
+            animation: waveExcited .22s ease-in-out infinite alternate;
+        }
+
+        .dog-illustration.giggling .speech-bubble {
+            animation: bubblePop .3s ease-out;
+        }
+
+        @keyframes dogGiggle {
+            0% {
+                transform: translateY(0) rotate(0);
+            }
+
+            15% {
+                transform: translateY(-12px) rotate(-5deg);
+            }
+
+            30% {
+                transform: translateY(1px) rotate(5deg);
+            }
+
+            45% {
+                transform: translateY(-9px) rotate(-4deg);
+            }
+
+            60% {
+                transform: translateY(1px) rotate(4deg);
+            }
+
+            75% {
+                transform: translateY(-5px) rotate(-2deg);
+            }
+
+            100% {
+                transform: translateY(0) rotate(0);
+            }
+        }
+
+        @keyframes tailExcited {
+            from {
+                transform: rotate(-35deg);
+            }
+
+            to {
+                transform: rotate(35deg);
+            }
+        }
+
+        @keyframes waveExcited {
+            from {
+                transform: rotate(-18deg);
+            }
+
+            to {
+                transform: rotate(25deg);
+            }
+        }
+
+        /* =========================================
+           DECORATIONS
+        ========================================= */
 
         .puppy-decoration {
             position: absolute;
@@ -376,6 +479,10 @@
             }
         }
 
+        /* =========================================
+           REDUCED MOTION ACCESSIBILITY
+        ========================================= */
+
         @media (prefers-reduced-motion: reduce) {
             .loading-spinner {
                 animation-duration: 1.8s;
@@ -389,7 +496,7 @@
             .dog-tail,
             .dog-eyes,
             .dog-shadow {
-                animation: none;
+                animation: none !important;
             }
         }
     </style>
@@ -500,9 +607,19 @@
                 </div>
 
 
-                <!-- DOG ILLUSTRATION -->
+                <!-- =====================================
+                     CLICKABLE DOG ILLUSTRATION
+                ====================================== -->
 
-                <div class="dog-illustration">
+                <div class="dog-illustration" id="dogIllustration">
+
+                    <button
+                        type="button"
+                        class="dog-tap-button"
+                        id="dogTapButton"
+                        aria-label="Tap the puppy to make it giggle"
+                        title="Tap me!"
+                    >
 
                     <svg
                         viewBox="0 0 460 330"
@@ -512,7 +629,7 @@
                     >
 
                         <title id="dogTitle">Friendly golden retriever puppy</title>
-                        <desc id="dogDescription">A smiling golden puppy wearing a yellow bandana, waving its paw and saying hello.</desc>
+                        <desc id="dogDescription">A smiling golden puppy wearing a yellow bandana, waving its paw and saying hello. Tap the puppy to make it giggle.</desc>
 
                         <defs>
 
@@ -561,19 +678,27 @@
                                 stroke-width="3"
                             />
 
-                            <text x="373" y="48"
-                                  text-anchor="middle"
-                                  font-size="31"
-                                  font-weight="800"
-                                  fill="#92400E">
+                            <text
+                                id="dogGreeting"
+                                x="373"
+                                y="48"
+                                text-anchor="middle"
+                                font-size="31"
+                                font-weight="800"
+                                fill="#92400E"
+                            >
                                 Hi!
                             </text>
 
-                            <text x="373" y="77"
-                                  text-anchor="middle"
-                                  font-size="14"
-                                  font-weight="700"
-                                  fill="#64748B">
+                            <text
+                                id="dogGreetingSubtext"
+                                x="373"
+                                y="77"
+                                text-anchor="middle"
+                                font-size="14"
+                                font-weight="700"
+                                fill="#64748B"
+                            >
                                 Welcome back!
                             </text>
 
@@ -930,6 +1055,8 @@
 
                     </svg>
 
+                    </button>
+
                 </div>
 
 
@@ -942,6 +1069,9 @@
                 <p class="puppy-description">
                     Welcome to We Care Pet Care. Your trusted companion
                     for keeping your furry friends happy, healthy, and cared for.
+                    <span class="block mt-2 text-amber-600 font-semibold">
+                        Tap the puppy for a little surprise!
+                    </span>
                 </p>
 
 
@@ -1388,11 +1518,204 @@
 
 
     <!-- =========================================
-         PASSWORD TOGGLE AND LOGIN SCRIPT
+         PUPPY INTERACTION, PASSWORD TOGGLE
+         AND LOGIN SCRIPT
     ========================================== -->
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
+
+            // ==========================================
+            // PUPPY ELEMENTS
+            // ==========================================
+
+            const dogIllustration =
+                document.getElementById("dogIllustration");
+
+            const dogTapButton =
+                document.getElementById("dogTapButton");
+
+            const dogGreeting =
+                document.getElementById("dogGreeting");
+
+            const dogGreetingSubtext =
+                document.getElementById("dogGreetingSubtext");
+
+            // Timer for resetting the puppy's greeting.
+            let puppyGiggleTimer = null;
+
+            // Keep track of the audio context.
+            let puppyAudioContext = null;
+
+
+            // ==========================================
+            // PLAY A SHORT PUPPY GIGGLE SOUND
+            // ==========================================
+
+            function playPuppyGiggle() {
+
+                try {
+
+                    // Browser-supported audio context.
+                    const AudioContextClass =
+                        window.AudioContext ||
+                        window.webkitAudioContext;
+
+                    if (!AudioContextClass) {
+                        return;
+                    }
+
+                    // Create the audio context after user interaction.
+                    puppyAudioContext = new AudioContextClass();
+
+                    const audioContext = puppyAudioContext;
+
+                    const startTime = audioContext.currentTime;
+
+                    // Four short playful notes.
+                    const notes = [
+                        { frequency: 660, delay: 0 },
+                        { frequency: 880, delay: 0.11 },
+                        { frequency: 740, delay: 0.22 },
+                        { frequency: 990, delay: 0.33 },
+                        { frequency: 880, delay: 0.44 }
+                    ];
+
+                    notes.forEach(function (note) {
+
+                        const oscillator =
+                            audioContext.createOscillator();
+
+                        const gain =
+                            audioContext.createGain();
+
+                        const noteStart =
+                            startTime + note.delay;
+
+                        // Soft, playful sound.
+                        oscillator.type = "sine";
+
+                        oscillator.frequency.setValueAtTime(
+                            note.frequency,
+                            noteStart
+                        );
+
+                        // Smooth volume envelope.
+                        gain.gain.setValueAtTime(
+                            0.0001,
+                            noteStart
+                        );
+
+                        gain.gain.exponentialRampToValueAtTime(
+                            0.065,
+                            noteStart + 0.025
+                        );
+
+                        gain.gain.exponentialRampToValueAtTime(
+                            0.0001,
+                            noteStart + 0.13
+                        );
+
+                        oscillator.connect(gain);
+
+                        gain.connect(audioContext.destination);
+
+                        oscillator.start(noteStart);
+
+                        oscillator.stop(noteStart + 0.14);
+
+                    });
+
+                    // Close the audio context after the sound.
+                    window.setTimeout(function () {
+
+                        if (audioContext.state !== "closed") {
+                            audioContext.close().catch(function () {});
+                        }
+
+                    }, 1000);
+
+                } catch (error) {
+
+                    // The puppy animation still works
+                    // even if audio is unavailable.
+                    console.warn(
+                        "Puppy sound is unavailable:",
+                        error
+                    );
+
+                }
+
+            }
+
+
+            // ==========================================
+            // RESET PUPPY GREETING
+            // ==========================================
+
+            function resetPuppyGreeting() {
+
+                if (dogIllustration) {
+                    dogIllustration.classList.remove("giggling");
+                }
+
+                if (dogGreeting) {
+                    dogGreeting.textContent = "Hi!";
+                }
+
+                if (dogGreetingSubtext) {
+                    dogGreetingSubtext.textContent = "Welcome back!";
+                }
+
+            }
+
+
+            // ==========================================
+            // PUPPY CLICK / TAP EVENT
+            // ==========================================
+
+            if (
+                dogIllustration &&
+                dogTapButton &&
+                dogGreeting &&
+                dogGreetingSubtext
+            ) {
+
+                dogTapButton.addEventListener("click", function () {
+
+                    // Cancel the previous reset timer.
+                    window.clearTimeout(puppyGiggleTimer);
+
+                    // Remove the animation first so it can
+                    // restart when the puppy is tapped again.
+                    dogIllustration.classList.remove("giggling");
+
+                    // Force the browser to restart the animation.
+                    void dogIllustration.offsetWidth;
+
+                    // Start the puppy giggle animation.
+                    dogIllustration.classList.add("giggling");
+
+                    // Update the puppy's speech bubble.
+                    dogGreeting.textContent = "Hehe!";
+
+                    dogGreetingSubtext.textContent =
+                        "Nice to see you!";
+
+                    // Play the short giggle sound.
+                    playPuppyGiggle();
+
+                    // Restore the original greeting after 1.8 seconds.
+                    puppyGiggleTimer = window.setTimeout(function () {
+
+                        resetPuppyGreeting();
+
+                    }, 1800);
+
+                });
+
+            }
+
 
             // ==========================================
             // SHOW / HIDE PASSWORD
