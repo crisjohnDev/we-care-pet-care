@@ -110,8 +110,6 @@
             animation: dogEntrance .9s cubic-bezier(.2,.8,.2,1) both;
         }
 
-        /* Clickable puppy button */
-
         .dog-tap-button {
             display: block;
             width: 100%;
@@ -167,11 +165,40 @@
         .dog-eyes {
             transform-origin: center;
             animation: blink 5s infinite;
+            transition: opacity .2s ease;
         }
 
         .dog-shadow {
             transform-origin: center;
             animation: shadowFloat 3.2s ease-in-out infinite;
+        }
+
+        /* =========================================
+           PASSWORD MODE: PUPPY COVERS BOTH EYES
+        ========================================= */
+
+        .dog-cover-eyes {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(12px);
+            transform-origin: center;
+            transition:
+                opacity .25s ease,
+                transform .3s ease,
+                visibility .25s ease;
+        }
+
+        /* Show paws when password field is active */
+        .dog-illustration.password-mode .dog-cover-eyes {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Hide the eyes behind the paws */
+        .dog-illustration.password-mode .dog-eyes {
+            opacity: 0;
         }
 
         /* =========================================
@@ -498,6 +525,10 @@
             .dog-shadow {
                 animation: none !important;
             }
+
+            .dog-cover-eyes {
+                transition: none !important;
+            }
         }
     </style>
 </head>
@@ -594,8 +625,6 @@
 
             <section class="puppy-section">
 
-                <!-- DECORATIVE PAW -->
-
                 <div class="puppy-decoration one">
                     <svg width="45" height="45" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 10a4 4 0 0 0-4 4c0 3 2.5 4.5 4 4.5s4-1.5 4-4.5a4 4 0 0 0-4-4z"/>
@@ -607,9 +636,7 @@
                 </div>
 
 
-                <!-- =====================================
-                     CLICKABLE DOG ILLUSTRATION
-                ====================================== -->
+                <!-- CLICKABLE DOG ILLUSTRATION -->
 
                 <div class="dog-illustration" id="dogIllustration">
 
@@ -667,12 +694,7 @@
                         <g class="speech-bubble">
 
                             <path
-                                d="M293 20
-                                   Q293 5 309 5
-                                   H437 Q452 5 452 20
-                                   V91 Q452 106 437 106
-                                   H350 L330 127 L334 106
-                                   H309 Q293 106 293 91 Z"
+                                d="M293 20 Q293 5 309 5 H437 Q452 5 452 20 V91 Q452 106 437 106 H350 L330 127 L334 106 H309 Q293 106 293 91 Z"
                                 fill="#FFFFFF"
                                 stroke="#F3C16C"
                                 stroke-width="3"
@@ -699,7 +721,7 @@
                                 font-weight="700"
                                 fill="#64748B"
                             >
-                                Welcome back!
+                                Pet parent!
                             </text>
 
                             <g transform="translate(373 91)" fill="#F59E0B">
@@ -729,11 +751,7 @@
                             <!-- BODY -->
 
                             <path
-                                d="M98 292
-                                   Q85 240 111 194
-                                   Q137 162 183 161
-                                   Q239 151 274 184
-                                   Q309 220 295 292 Z"
+                                d="M98 292 Q85 240 111 194 Q137 162 183 161 Q239 151 274 184 Q309 220 295 292 Z"
                                 fill="url(#furMain)"
                                 stroke="#D2A063"
                                 stroke-width="1.5"
@@ -742,50 +760,33 @@
                             <!-- CHEST -->
 
                             <path
-                                d="M162 185
-                                   Q202 169 240 191
-                                   Q263 226 244 291
-                                   H158
-                                   Q143 229 162 185 Z"
+                                d="M162 185 Q202 169 240 191 Q263 226 244 291 H158 Q143 229 162 185 Z"
                                 fill="url(#furLight)"
                             />
 
                             <!-- TAIL -->
 
                             <g class="dog-tail">
-
                                 <path
-                                    d="M285 220
-                                       Q324 199 325 163
-                                       Q326 146 340 148
-                                       Q355 153 343 178
-                                       Q336 215 298 241 Z"
+                                    d="M285 220 Q324 199 325 163 Q326 146 340 148 Q355 153 343 178 Q336 215 298 241 Z"
                                     fill="#D9A15F"
                                     stroke="#B97A42"
                                     stroke-width="2"
                                 />
-
                             </g>
 
 
                             <!-- LEFT EAR -->
 
                             <path
-                                d="M150 89
-                                   Q115 39 82 73
-                                   Q50 109 76 172
-                                   Q91 207 128 181
-                                   Q155 157 150 89 Z"
+                                d="M150 89 Q115 39 82 73 Q50 109 76 172 Q91 207 128 181 Q155 157 150 89 Z"
                                 fill="url(#earColor)"
                                 stroke="#A66B3D"
                                 stroke-width="2"
                             />
 
                             <path
-                                d="M124 91
-                                   Q96 74 87 108
-                                   Q82 144 111 168
-                                   Q137 151 133 116 Z"
+                                d="M124 91 Q96 74 87 108 Q82 144 111 168 Q137 151 133 116 Z"
                                 fill="#A96842"
                             />
 
@@ -793,21 +794,14 @@
                             <!-- RIGHT EAR -->
 
                             <path
-                                d="M254 89
-                                   Q289 39 322 73
-                                   Q354 109 328 172
-                                   Q313 207 276 181
-                                   Q249 157 254 89 Z"
+                                d="M254 89 Q289 39 322 73 Q354 109 328 172 Q313 207 276 181 Q249 157 254 89 Z"
                                 fill="url(#earColor)"
                                 stroke="#A66B3D"
                                 stroke-width="2"
                             />
 
                             <path
-                                d="M280 91
-                                   Q308 74 317 108
-                                   Q322 144 293 168
-                                   Q267 151 271 116 Z"
+                                d="M280 91 Q308 74 317 108 Q322 144 293 168 Q267 151 271 116 Z"
                                 fill="#A96842"
                             />
 
@@ -828,9 +822,7 @@
                             <!-- FOREHEAD HIGHLIGHTS -->
 
                             <path
-                                d="M145 64 Q159 45 177 45
-                                   M188 41 Q205 34 220 45
-                                   M232 47 Q249 50 262 68"
+                                d="M145 64 Q159 45 177 45 M188 41 Q205 34 220 45 M232 47 Q249 50 262 68"
                                 fill="none"
                                 stroke="#FFF0D0"
                                 stroke-width="6"
@@ -887,6 +879,117 @@
                             </g>
 
 
+                            <!-- =====================================
+                                 PAWS COVERING THE PUPPY'S EYES
+                                 These appear when the password field
+                                 receives focus.
+                            ====================================== -->
+
+                            <g class="dog-cover-eyes">
+
+                                <!-- LEFT PAW ARM -->
+
+                                <path
+                                    d="M145 158
+                                       Q132 145 135 128
+                                       Q137 116 147 111
+                                       Q158 106 168 115
+                                       Q179 124 175 139
+                                       L170 161
+                                       Q160 171 145 158 Z"
+                                    fill="url(#furMain)"
+                                    stroke="#B97A42"
+                                    stroke-width="2"
+                                />
+
+                                <!-- LEFT PAW -->
+
+                                <path
+                                    d="M126 128
+                                       Q119 116 129 107
+                                       Q137 100 145 107
+                                       Q153 95 164 103
+                                       Q174 96 182 107
+                                       Q194 107 194 121
+                                       Q195 137 181 146
+                                       Q163 157 143 146
+                                       Q130 141 126 128 Z"
+                                    fill="#F7DDAF"
+                                    stroke="#C58B4D"
+                                    stroke-width="2.5"
+                                />
+
+                                <!-- LEFT PAW TOES -->
+
+                                <ellipse cx="136" cy="112" rx="7" ry="10"
+                                         transform="rotate(-25 136 112)"
+                                         fill="#FFE9C4"/>
+
+                                <ellipse cx="153" cy="105" rx="7" ry="10"
+                                         fill="#FFE9C4"/>
+
+                                <ellipse cx="171" cy="109" rx="7" ry="10"
+                                         transform="rotate(20 171 109)"
+                                         fill="#FFE9C4"/>
+
+                                <!-- RIGHT PAW ARM -->
+
+                                <path
+                                    d="M259 158
+                                       Q272 145 269 128
+                                       Q267 116 257 111
+                                       Q246 106 236 115
+                                       Q225 124 229 139
+                                       L234 161
+                                       Q244 171 259 158 Z"
+                                    fill="url(#furMain)"
+                                    stroke="#B97A42"
+                                    stroke-width="2"
+                                />
+
+                                <!-- RIGHT PAW -->
+
+                                <path
+                                    d="M278 128
+                                       Q285 116 275 107
+                                       Q267 100 259 107
+                                       Q251 95 240 103
+                                       Q230 96 222 107
+                                       Q210 107 210 121
+                                       Q209 137 223 146
+                                       Q241 157 261 146
+                                       Q274 141 278 128 Z"
+                                    fill="#F7DDAF"
+                                    stroke="#C58B4D"
+                                    stroke-width="2.5"
+                                />
+
+                                <!-- RIGHT PAW TOES -->
+
+                                <ellipse cx="268" cy="112" rx="7" ry="10"
+                                         transform="rotate(25 268 112)"
+                                         fill="#FFE9C4"/>
+
+                                <ellipse cx="251" cy="105" rx="7" ry="10"
+                                         fill="#FFE9C4"/>
+
+                                <ellipse cx="233" cy="109" rx="7" ry="10"
+                                         transform="rotate(-20 233 109)"
+                                         fill="#FFE9C4"/>
+
+                                <!-- PAW PAD DETAILS -->
+
+                                <ellipse cx="159" cy="128" rx="9" ry="6"
+                                         fill="#E7BD8A"
+                                         opacity=".65"/>
+
+                                <ellipse cx="245" cy="128" rx="9" ry="6"
+                                         fill="#E7BD8A"
+                                         opacity=".65"/>
+
+                            </g>
+
+
                             <!-- MUZZLE -->
 
                             <ellipse cx="180" cy="174" rx="36" ry="28" fill="#FFF4DD"/>
@@ -896,10 +999,7 @@
                             <!-- NOSE -->
 
                             <path
-                                d="M181 155
-                                   Q202 139 223 155
-                                   Q222 176 202 177
-                                   Q182 176 181 155 Z"
+                                d="M181 155 Q202 139 223 155 Q222 176 202 177 Q182 176 181 155 Z"
                                 fill="#39251E"
                             />
 
@@ -909,13 +1009,7 @@
                             <!-- MOUTH -->
 
                             <path
-                                d="M202 174
-                                   Q202 191 184 194
-                                   Q164 197 159 181
-                                   Q159 215 202 219
-                                   Q245 215 245 181
-                                   Q240 197 220 194
-                                   Q202 191 202 174 Z"
+                                d="M202 174 Q202 191 184 194 Q164 197 159 181 Q159 215 202 219 Q245 215 245 181 Q240 197 220 194 Q202 191 202 174 Z"
                                 fill="#542B26"
                             />
 
@@ -923,10 +1017,7 @@
                             <!-- TONGUE -->
 
                             <path
-                                d="M182 195
-                                   Q202 187 222 195
-                                   Q224 216 202 219
-                                   Q180 216 182 195 Z"
+                                d="M182 195 Q202 187 222 195 Q224 216 202 219 Q180 216 182 195 Z"
                                 fill="#F47782"
                             />
 
@@ -947,10 +1038,7 @@
                             <!-- BANDANA -->
 
                             <path
-                                d="M125 220
-                                   Q202 246 279 220
-                                   L250 282
-                                   Q202 302 154 282 Z"
+                                d="M125 220 Q202 246 279 220 L250 282 Q202 302 154 282 Z"
                                 fill="url(#bandanaColor)"
                                 stroke="#D97706"
                                 stroke-width="2"
@@ -968,24 +1056,18 @@
                             <!-- BANDANA PAW -->
 
                             <g transform="translate(202 259)" fill="#FFF8E8">
-
                                 <ellipse cx="0" cy="7" rx="10" ry="8"/>
                                 <circle cx="-14" cy="-4" r="5"/>
                                 <circle cx="-5" cy="-12" r="5"/>
                                 <circle cx="5" cy="-12" r="5"/>
                                 <circle cx="14" cy="-4" r="5"/>
-
                             </g>
 
 
                             <!-- LEFT FRONT PAW -->
 
                             <path
-                                d="M130 268
-                                   Q111 257 99 274
-                                   Q91 290 109 301
-                                   Q129 310 151 295
-                                   Q158 281 130 268 Z"
+                                d="M130 268 Q111 257 99 274 Q91 290 109 301 Q129 310 151 295 Q158 281 130 268 Z"
                                 fill="#F7DDAF"
                                 stroke="#D2A063"
                                 stroke-width="1.5"
@@ -995,11 +1077,7 @@
                             <!-- RIGHT FRONT PAW -->
 
                             <path
-                                d="M272 268
-                                   Q291 257 303 274
-                                   Q311 290 293 301
-                                   Q273 310 251 295
-                                   Q244 281 272 268 Z"
+                                d="M272 268 Q291 257 303 274 Q311 290 293 301 Q273 310 251 295 Q244 281 272 268 Z"
                                 fill="#F7DDAF"
                                 stroke="#D2A063"
                                 stroke-width="1.5"
@@ -1011,12 +1089,7 @@
                             <g class="dog-wave-arm">
 
                                 <path
-                                    d="M269 226
-                                       Q300 218 309 186
-                                       Q315 165 300 154
-                                       Q284 147 278 169
-                                       L263 201
-                                       Q253 219 269 226 Z"
+                                    d="M269 226 Q300 218 309 186 Q315 165 300 154 Q284 147 278 169 L263 201 Q253 219 269 226 Z"
                                     fill="url(#furMain)"
                                     stroke="#D2A063"
                                     stroke-width="2"
@@ -1063,12 +1136,13 @@
                 <!-- PUPPY TEXT -->
 
                 <h1 class="puppy-heading">
-                    Hello, Pet Lover!
+                    Hi, Pet Parent!
                 </h1>
 
                 <p class="puppy-description">
                     Welcome to We Care Pet Care. Your trusted companion
                     for keeping your furry friends happy, healthy, and cared for.
+
                     <span class="block mt-2 text-amber-600 font-semibold">
                         Tap the puppy for a little surprise!
                     </span>
@@ -1316,7 +1390,6 @@
                 <div class="text-center mt-6 pt-5 border-t border-slate-100">
 
                     <p class="text-sm text-slate-600">
-
                         Don't have an account?
 
                         <a
@@ -1541,22 +1614,86 @@
             const dogGreetingSubtext =
                 document.getElementById("dogGreetingSubtext");
 
-            // Timer for resetting the puppy's greeting.
-            let puppyGiggleTimer = null;
+            const passwordInput =
+                document.getElementById("password");
 
-            // Keep track of the audio context.
-            let puppyAudioContext = null;
+            let puppyGiggleTimer = null;
 
 
             // ==========================================
-            // PLAY A SHORT PUPPY GIGGLE SOUND
+            // PASSWORD MODE: COVER / UNCOVER EYES
+            // ==========================================
+
+            function updatePuppyPasswordMode() {
+
+                if (!dogIllustration || !passwordInput) {
+                    return;
+                }
+
+                // Check whether the password field is currently active.
+                const isPasswordFocused =
+                    document.activeElement === passwordInput;
+
+                // Add or remove the class that displays the paws.
+                dogIllustration.classList.toggle(
+                    "password-mode",
+                    isPasswordFocused
+                );
+
+                // Change the puppy's message without interrupting
+                // the temporary giggle message.
+                if (
+                    dogGreeting &&
+                    dogGreetingSubtext &&
+                    !puppyGiggleTimer
+                ) {
+
+                    if (isPasswordFocused) {
+                        dogGreeting.textContent = "Oops!";
+                        dogGreetingSubtext.textContent =
+                            "I won't peek!";
+                    } else {
+                        dogGreeting.textContent = "Hi!";
+                        dogGreetingSubtext.textContent =
+                            "Pet parent!";
+                    }
+
+                }
+
+            }
+
+
+            if (passwordInput) {
+
+                // Cover the eyes when the password field is selected.
+                passwordInput.addEventListener(
+                    "focus",
+                    updatePuppyPasswordMode
+                );
+
+                // Keep the paws visible while typing.
+                passwordInput.addEventListener(
+                    "input",
+                    updatePuppyPasswordMode
+                );
+
+                // Uncover the eyes when leaving the password field.
+                passwordInput.addEventListener(
+                    "blur",
+                    updatePuppyPasswordMode
+                );
+
+            }
+
+
+            // ==========================================
+            // PLAY PUPPY GIGGLE SOUND
             // ==========================================
 
             function playPuppyGiggle() {
 
                 try {
 
-                    // Browser-supported audio context.
                     const AudioContextClass =
                         window.AudioContext ||
                         window.webkitAudioContext;
@@ -1565,84 +1702,82 @@
                         return;
                     }
 
-                    // Create the audio context after user interaction.
-                    puppyAudioContext = new AudioContextClass();
+                    const audioContext = new AudioContextClass();
 
-                    const audioContext = puppyAudioContext;
+                    // Resume audio context if browser suspended it.
+                    const playNotes = function () {
 
-                    const startTime = audioContext.currentTime;
+                        const startTime = audioContext.currentTime;
 
-                    // Four short playful notes.
-                    const notes = [
-                        { frequency: 660, delay: 0 },
-                        { frequency: 880, delay: 0.11 },
-                        { frequency: 740, delay: 0.22 },
-                        { frequency: 990, delay: 0.33 },
-                        { frequency: 880, delay: 0.44 }
-                    ];
+                        const notes = [
+                            { frequency: 660, delay: 0 },
+                            { frequency: 880, delay: 0.11 },
+                            { frequency: 740, delay: 0.22 },
+                            { frequency: 990, delay: 0.33 },
+                            { frequency: 880, delay: 0.44 }
+                        ];
 
-                    notes.forEach(function (note) {
+                        notes.forEach(function (note) {
 
-                        const oscillator =
-                            audioContext.createOscillator();
+                            const oscillator =
+                                audioContext.createOscillator();
 
-                        const gain =
-                            audioContext.createGain();
+                            const gain =
+                                audioContext.createGain();
 
-                        const noteStart =
-                            startTime + note.delay;
+                            const noteStart =
+                                startTime + note.delay;
 
-                        // Soft, playful sound.
-                        oscillator.type = "sine";
+                            oscillator.type = "sine";
 
-                        oscillator.frequency.setValueAtTime(
-                            note.frequency,
-                            noteStart
-                        );
+                            oscillator.frequency.setValueAtTime(
+                                note.frequency,
+                                noteStart
+                            );
 
-                        // Smooth volume envelope.
-                        gain.gain.setValueAtTime(
-                            0.0001,
-                            noteStart
-                        );
+                            gain.gain.setValueAtTime(
+                                0.0001,
+                                noteStart
+                            );
 
-                        gain.gain.exponentialRampToValueAtTime(
-                            0.065,
-                            noteStart + 0.025
-                        );
+                            gain.gain.exponentialRampToValueAtTime(
+                                0.065,
+                                noteStart + 0.025
+                            );
 
-                        gain.gain.exponentialRampToValueAtTime(
-                            0.0001,
-                            noteStart + 0.13
-                        );
+                            gain.gain.exponentialRampToValueAtTime(
+                                0.0001,
+                                noteStart + 0.13
+                            );
 
-                        oscillator.connect(gain);
+                            oscillator.connect(gain);
+                            gain.connect(audioContext.destination);
 
-                        gain.connect(audioContext.destination);
+                            oscillator.start(noteStart);
+                            oscillator.stop(noteStart + 0.14);
 
-                        oscillator.start(noteStart);
+                        });
 
-                        oscillator.stop(noteStart + 0.14);
+                        window.setTimeout(function () {
 
-                    });
+                            if (audioContext.state !== "closed") {
+                                audioContext.close().catch(function () {});
+                            }
 
-                    // Close the audio context after the sound.
-                    window.setTimeout(function () {
+                        }, 1000);
 
-                        if (audioContext.state !== "closed") {
-                            audioContext.close().catch(function () {});
-                        }
+                    };
 
-                    }, 1000);
+                    if (audioContext.state === "suspended") {
+                        audioContext.resume().then(playNotes).catch(function () {});
+                    } else {
+                        playNotes();
+                    }
 
                 } catch (error) {
 
-                    // The puppy animation still works
-                    // even if audio is unavailable.
-                    console.warn(
-                        "Puppy sound is unavailable:",
-                        error
-                    );
+                    // Animation will still work if sound is unavailable.
+                    console.warn("Puppy sound is unavailable:", error);
 
                 }
 
@@ -1659,12 +1794,36 @@
                     dogIllustration.classList.remove("giggling");
                 }
 
-                if (dogGreeting) {
-                    dogGreeting.textContent = "Hi!";
-                }
+                // Clear the timer to indicate that giggling has ended.
+                puppyGiggleTimer = null;
 
-                if (dogGreetingSubtext) {
-                    dogGreetingSubtext.textContent = "Welcome back!";
+                // Restore the appropriate greeting.
+                // If password is still focused, keep the shy message.
+                if (
+                    passwordInput &&
+                    document.activeElement === passwordInput
+                ) {
+
+                    if (dogGreeting) {
+                        dogGreeting.textContent = "Oops!";
+                    }
+
+                    if (dogGreetingSubtext) {
+                        dogGreetingSubtext.textContent =
+                            "I won't peek!";
+                    }
+
+                } else {
+
+                    if (dogGreeting) {
+                        dogGreeting.textContent = "Hi!";
+                    }
+
+                    if (dogGreetingSubtext) {
+                        dogGreetingSubtext.textContent =
+                            "Pet parent!";
+                    }
+
                 }
 
             }
@@ -1683,29 +1842,26 @@
 
                 dogTapButton.addEventListener("click", function () {
 
-                    // Cancel the previous reset timer.
+                    // Cancel any previous reset timer.
                     window.clearTimeout(puppyGiggleTimer);
 
-                    // Remove the animation first so it can
-                    // restart when the puppy is tapped again.
+                    // Restart animation on every tap.
                     dogIllustration.classList.remove("giggling");
 
-                    // Force the browser to restart the animation.
                     void dogIllustration.offsetWidth;
 
-                    // Start the puppy giggle animation.
                     dogIllustration.classList.add("giggling");
 
-                    // Update the puppy's speech bubble.
+                    // Change puppy speech bubble.
                     dogGreeting.textContent = "Hehe!";
 
                     dogGreetingSubtext.textContent =
                         "Nice to see you!";
 
-                    // Play the short giggle sound.
+                    // Play playful sound.
                     playPuppyGiggle();
 
-                    // Restore the original greeting after 1.8 seconds.
+                    // Return to normal greeting.
                     puppyGiggleTimer = window.setTimeout(function () {
 
                         resetPuppyGreeting();
@@ -1720,9 +1876,6 @@
             // ==========================================
             // SHOW / HIDE PASSWORD
             // ==========================================
-
-            const passwordInput =
-                document.getElementById("password");
 
             const togglePassword =
                 document.getElementById("togglePassword");
@@ -1779,6 +1932,8 @@
                         String(isPasswordHidden)
                     );
 
+                    // Keep the password field focused.
+                    // This also keeps the puppy's paws covering its eyes.
                     passwordInput.focus();
 
                 });
