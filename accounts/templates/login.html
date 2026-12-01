@@ -1,4 +1,5 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +19,10 @@
     >
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #FAF6F0;
@@ -31,7 +36,7 @@
 
         .password-toggle {
             color: #64748b;
-            transition: color 0.2s ease;
+            transition: color .2s ease;
         }
 
         .password-toggle:hover {
@@ -44,8 +49,233 @@
             border-radius: 6px;
         }
 
+        /* =========================================
+           MAIN TWO-COLUMN LAYOUT
+        ========================================= */
+
+        .login-layout {
+            width: 100%;
+            max-width: 1080px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 55px;
+            margin: auto;
+        }
+
+        /* =========================================
+           LEFT PUPPY SECTION
+        ========================================= */
+
+        .puppy-section {
+            position: relative;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 5px;
+            text-align: center;
+        }
+
+        .puppy-heading {
+            color: #78350f;
+            font-size: 29px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-top: 18px;
+        }
+
+        .puppy-description {
+            max-width: 340px;
+            color: #78716c;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+
+        .dog-illustration {
+            position: relative;
+            width: 100%;
+            max-width: 470px;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+            animation: dogEntrance .9s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .dog-illustration svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            display: block;
+        }
+
+        .dog-character {
+            transform-origin: 50% 100%;
+            animation: dogFloat 3.2s ease-in-out infinite;
+        }
+
+        .dog-wave-arm {
+            transform-box: fill-box;
+            transform-origin: 15% 90%;
+            animation: waveHello .8s ease-in-out infinite alternate;
+        }
+
+        .dog-tail {
+            transform-box: fill-box;
+            transform-origin: 0% 80%;
+            animation: tailWag .55s ease-in-out infinite alternate;
+        }
+
+        .speech-bubble {
+            transform-origin: center;
+            animation: bubblePop .6s cubic-bezier(.2,.8,.2,1) .35s both;
+        }
+
+        .dog-eyes {
+            transform-origin: center;
+            animation: blink 5s infinite;
+        }
+
+        .dog-shadow {
+            transform-origin: center;
+            animation: shadowFloat 3.2s ease-in-out infinite;
+        }
+
+        .puppy-decoration {
+            position: absolute;
+            color: #e8b96d;
+            opacity: .65;
+            pointer-events: none;
+        }
+
+        .puppy-decoration.one {
+            top: 18%;
+            left: 3%;
+            transform: rotate(-18deg);
+        }
+
+        .puppy-decoration.two {
+            bottom: 23%;
+            right: 2%;
+            transform: rotate(20deg);
+        }
+
+        /* =========================================
+           ANIMATIONS
+        ========================================= */
+
+        @keyframes dogEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(.85);
+            }
+
+            70% {
+                opacity: 1;
+                transform: translateY(-5px) scale(1.03);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes dogFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes waveHello {
+            from {
+                transform: rotate(-9deg);
+            }
+
+            to {
+                transform: rotate(12deg);
+            }
+        }
+
+        @keyframes tailWag {
+            from {
+                transform: rotate(-16deg);
+            }
+
+            to {
+                transform: rotate(16deg);
+            }
+        }
+
+        @keyframes bubblePop {
+            0% {
+                opacity: 0;
+                transform: scale(.55) translateY(12px);
+            }
+
+            70% {
+                opacity: 1;
+                transform: scale(1.08) translateY(-2px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes blink {
+            0%, 44%, 47%, 100% {
+                transform: scaleY(1);
+            }
+
+            45%, 46% {
+                transform: scaleY(.08);
+            }
+        }
+
+        @keyframes shadowFloat {
+            0%, 100% {
+                transform: scaleX(1);
+                opacity: .22;
+            }
+
+            50% {
+                transform: scaleX(.88);
+                opacity: .13;
+            }
+        }
+
+        /* =========================================
+           LOGIN CARD
+        ========================================= */
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            justify-self: center;
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(12px);
+            padding: 38px;
+            border-radius: 28px;
+            border: 1px solid rgba(245, 158, 11, .16);
+            box-shadow: 0 18px 50px rgba(120, 53, 15, .09);
+        }
+
+        /* =========================================
+           LOADING ANIMATIONS
+        ========================================= */
+
         .loading-spinner {
-            animation: spin 0.8s linear infinite;
+            animation: spin .8s linear infinite;
         }
 
         @keyframes spin {
@@ -55,7 +285,7 @@
         }
 
         .loading-overlay {
-            animation: fadeIn 0.2s ease-out;
+            animation: fadeIn .2s ease-out;
         }
 
         @keyframes fadeIn {
@@ -68,12 +298,97 @@
             }
         }
 
+        /* =========================================
+           TABLET
+        ========================================= */
+
+        @media (max-width: 900px) {
+            .login-layout {
+                max-width: 760px;
+                grid-template-columns: .9fr 1.1fr;
+                gap: 25px;
+            }
+
+            .dog-illustration {
+                height: 285px;
+            }
+
+            .puppy-heading {
+                font-size: 24px;
+            }
+
+            .login-card {
+                padding: 30px;
+            }
+        }
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 680px) {
+            .login-layout {
+                max-width: 440px;
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .puppy-section {
+                padding: 5px 0 0;
+            }
+
+            .dog-illustration {
+                max-width: 340px;
+                height: 230px;
+            }
+
+            .puppy-heading {
+                font-size: 23px;
+                margin-top: 0;
+            }
+
+            .puppy-description {
+                font-size: 13px;
+                margin-top: 5px;
+            }
+
+            .login-card {
+                max-width: 440px;
+                padding: 28px 24px;
+            }
+
+            .puppy-decoration {
+                display: none;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .dog-illustration {
+                height: 195px;
+            }
+
+            .puppy-heading {
+                font-size: 21px;
+            }
+
+            .login-card {
+                padding: 24px 19px;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .loading-spinner {
                 animation-duration: 1.8s;
             }
 
-            .loading-overlay {
+            .loading-overlay,
+            .dog-illustration,
+            .dog-character,
+            .dog-wave-arm,
+            .speech-bubble,
+            .dog-tail,
+            .dog-eyes,
+            .dog-shadow {
                 animation: none;
             }
         }
@@ -82,20 +397,23 @@
 
 <body class="min-h-screen flex flex-col relative overflow-x-hidden">
 
-    <!-- SITE HEADER -->
+    <!-- =========================================
+         SITE HEADER
+    ========================================== -->
+
     <header class="w-full bg-white/80 backdrop-blur-md border-b border-amber-100/60 py-4 px-6 md:px-12 z-20 sticky top-0">
+
         <div class="max-w-7xl mx-auto flex items-center justify-between">
 
             <a href="/" class="flex items-center gap-3 group">
+
                 <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-100 shadow-sm transition-transform group-hover:scale-105">
 
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        class="w-5 h-5"
-                        aria-hidden="true"
-                    >
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="currentColor"
+                         class="w-5 h-5"
+                         aria-hidden="true">
                         <path d="M12 10a4 4 0 0 0-4 4c0 3 2.5 4.5 4 4.5s4-1.5 4-4.5a4 4 0 0 0-4-4z"/>
                         <circle cx="6.5" cy="10" r="1.5"/>
                         <circle cx="10" cy="7" r="1.5"/>
@@ -108,319 +426,799 @@
                 <span class="text-xl font-extrabold text-slate-900 tracking-tight group-hover:text-amber-700 transition-colors">
                     We Care <span class="text-amber-600">Pet Care</span>
                 </span>
+
             </a>
 
         </div>
+
     </header>
 
 
-    <!-- MAIN CONTENT -->
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
     <main class="flex-1 flex items-center justify-center p-4 md:p-8 relative">
 
-        <!-- DECORATIVE BONE -->
-        <div class="absolute hidden md:block -rotate-12 translate-x-[-190px] translate-y-[-180px] z-0 opacity-80 pointer-events-none">
+        <!-- DECORATIVE BACKGROUND -->
 
-            <svg
-                class="w-24 h-24 text-amber-200/80"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-            >
+        <div class="absolute hidden md:block top-20 left-16 opacity-40 pointer-events-none">
+
+            <svg class="w-20 h-20 text-amber-200"
+                 viewBox="0 0 24 24"
+                 fill="currentColor"
+                 aria-hidden="true">
                 <path d="M17 3a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 .14.8l-5.28 2.64A2.5 2.5 0 0 0 7 8.5 2.5 2.5 0 1 0 9.5 11c0-.28-.05-.55-.14-.8l5.28-2.64A2.5 2.5 0 1 0 17 3z"/>
                 <path d="M7 13a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 .14.8l5.28 2.64A2.5 2.5 0 0 0 12 18.5a2.5 2.5 0 1 0 2.5-2.5c0-.28-.05-.55-.14-.8l-5.28-2.64A2.5 2.5 0 0 0 7 13z"/>
             </svg>
 
         </div>
 
+        <div class="absolute hidden md:block bottom-24 right-16 opacity-40 pointer-events-none">
 
-        <!-- DECORATIVE TENNIS BALL -->
-        <div class="absolute hidden md:block rotate-45 translate-x-[210px] translate-y-[180px] z-0 opacity-80 pointer-events-none">
-
-            <svg
-                class="w-20 h-20 text-lime-400/80"
-                viewBox="0 0 100 100"
-                fill="currentColor"
-                aria-hidden="true"
-            >
+            <svg class="w-16 h-16 text-lime-400"
+                 viewBox="0 0 100 100"
+                 fill="currentColor"
+                 aria-hidden="true">
                 <circle cx="50" cy="50" r="40"/>
-
-                <path
-                    d="M21.7 21.7 C35 35, 35 65, 21.7 78.3"
-                    fill="none"
-                    stroke="#FAF6F0"
-                    stroke-width="4"
-                    stroke-linecap="round"
-                />
-
-                <path
-                    d="M78.3 21.7 C65 35, 65 65, 78.3 78.3"
-                    fill="none"
-                    stroke="#FAF6F0"
-                    stroke-width="4"
-                    stroke-linecap="round"
-                />
+                <path d="M21.7 21.7 C35 35, 35 65, 21.7 78.3"
+                      fill="none"
+                      stroke="#FAF6F0"
+                      stroke-width="4"/>
+                <path d="M78.3 21.7 C65 35, 65 65, 78.3 78.3"
+                      fill="none"
+                      stroke="#FAF6F0"
+                      stroke-width="4"/>
             </svg>
 
         </div>
 
 
-        <!-- LOGIN CARD -->
-        <div class="bg-white/95 backdrop-blur-sm p-8 rounded-3xl shadow-xl border border-amber-100/60 max-w-md w-full z-10 relative">
+        <!-- =====================================
+             TWO COLUMN LOGIN LAYOUT
+        ====================================== -->
 
-            <!-- CARD HEADER -->
-            <div class="text-center mb-8">
+        <div class="login-layout relative z-10">
 
-                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 mb-3 border border-amber-100 shadow-sm">
 
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        class="w-7 h-7"
-                        aria-hidden="true"
-                    >
+            <!-- =====================================
+                 LEFT SIDE: PUPPY
+            ====================================== -->
+
+            <section class="puppy-section">
+
+                <!-- DECORATIVE PAW -->
+
+                <div class="puppy-decoration one">
+                    <svg width="45" height="45" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 10a4 4 0 0 0-4 4c0 3 2.5 4.5 4 4.5s4-1.5 4-4.5a4 4 0 0 0-4-4z"/>
                         <circle cx="6.5" cy="10" r="1.5"/>
                         <circle cx="10" cy="7" r="1.5"/>
                         <circle cx="14" cy="7" r="1.5"/>
                         <circle cx="17.5" cy="10" r="1.5"/>
                     </svg>
+                </div>
+
+
+                <!-- DOG ILLUSTRATION -->
+
+                <div class="dog-illustration">
+
+                    <svg
+                        viewBox="0 0 460 330"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-labelledby="dogTitle dogDescription"
+                    >
+
+                        <title id="dogTitle">Friendly golden retriever puppy</title>
+                        <desc id="dogDescription">A smiling golden puppy wearing a yellow bandana, waving its paw and saying hello.</desc>
+
+                        <defs>
+
+                            <linearGradient id="furMain" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#FFECC4"/>
+                                <stop offset="45%" stop-color="#F3C77F"/>
+                                <stop offset="100%" stop-color="#C58B4D"/>
+                            </linearGradient>
+
+                            <linearGradient id="furLight" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFF8E8"/>
+                                <stop offset="100%" stop-color="#F2D7A8"/>
+                            </linearGradient>
+
+                            <linearGradient id="earColor" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#C98B50"/>
+                                <stop offset="100%" stop-color="#85502F"/>
+                            </linearGradient>
+
+                            <linearGradient id="bandanaColor" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#FCD34D"/>
+                                <stop offset="100%" stop-color="#D97706"/>
+                            </linearGradient>
+
+                            <filter id="puppyShadow" x="-30%" y="-30%" width="160%" height="170%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="5"
+                                    flood-color="#80552B" flood-opacity=".18"/>
+                            </filter>
+
+                        </defs>
+
+
+                        <!-- SPEECH BUBBLE -->
+
+                        <g class="speech-bubble">
+
+                            <path
+                                d="M293 20
+                                   Q293 5 309 5
+                                   H437 Q452 5 452 20
+                                   V91 Q452 106 437 106
+                                   H350 L330 127 L334 106
+                                   H309 Q293 106 293 91 Z"
+                                fill="#FFFFFF"
+                                stroke="#F3C16C"
+                                stroke-width="3"
+                            />
+
+                            <text x="373" y="48"
+                                  text-anchor="middle"
+                                  font-size="31"
+                                  font-weight="800"
+                                  fill="#92400E">
+                                Hi!
+                            </text>
+
+                            <text x="373" y="77"
+                                  text-anchor="middle"
+                                  font-size="14"
+                                  font-weight="700"
+                                  fill="#64748B">
+                                Welcome back!
+                            </text>
+
+                            <g transform="translate(373 91)" fill="#F59E0B">
+                                <ellipse cx="0" cy="5" rx="7" ry="5"/>
+                                <circle cx="-9" cy="-2" r="3"/>
+                                <circle cx="-4" cy="-7" r="3"/>
+                                <circle cx="4" cy="-7" r="3"/>
+                                <circle cx="9" cy="-2" r="3"/>
+                            </g>
+
+                        </g>
+
+
+                        <!-- GROUND SHADOW -->
+
+                        <ellipse class="dog-shadow"
+                                 cx="202" cy="309"
+                                 rx="112" ry="11"
+                                 fill="#91613A"
+                                 opacity=".2"/>
+
+
+                        <!-- PUPPY -->
+
+                        <g class="dog-character" filter="url(#puppyShadow)">
+
+                            <!-- BODY -->
+
+                            <path
+                                d="M98 292
+                                   Q85 240 111 194
+                                   Q137 162 183 161
+                                   Q239 151 274 184
+                                   Q309 220 295 292 Z"
+                                fill="url(#furMain)"
+                                stroke="#D2A063"
+                                stroke-width="1.5"
+                            />
+
+                            <!-- CHEST -->
+
+                            <path
+                                d="M162 185
+                                   Q202 169 240 191
+                                   Q263 226 244 291
+                                   H158
+                                   Q143 229 162 185 Z"
+                                fill="url(#furLight)"
+                            />
+
+                            <!-- TAIL -->
+
+                            <g class="dog-tail">
+
+                                <path
+                                    d="M285 220
+                                       Q324 199 325 163
+                                       Q326 146 340 148
+                                       Q355 153 343 178
+                                       Q336 215 298 241 Z"
+                                    fill="#D9A15F"
+                                    stroke="#B97A42"
+                                    stroke-width="2"
+                                />
+
+                            </g>
+
+
+                            <!-- LEFT EAR -->
+
+                            <path
+                                d="M150 89
+                                   Q115 39 82 73
+                                   Q50 109 76 172
+                                   Q91 207 128 181
+                                   Q155 157 150 89 Z"
+                                fill="url(#earColor)"
+                                stroke="#A66B3D"
+                                stroke-width="2"
+                            />
+
+                            <path
+                                d="M124 91
+                                   Q96 74 87 108
+                                   Q82 144 111 168
+                                   Q137 151 133 116 Z"
+                                fill="#A96842"
+                            />
+
+
+                            <!-- RIGHT EAR -->
+
+                            <path
+                                d="M254 89
+                                   Q289 39 322 73
+                                   Q354 109 328 172
+                                   Q313 207 276 181
+                                   Q249 157 254 89 Z"
+                                fill="url(#earColor)"
+                                stroke="#A66B3D"
+                                stroke-width="2"
+                            />
+
+                            <path
+                                d="M280 91
+                                   Q308 74 317 108
+                                   Q322 144 293 168
+                                   Q267 151 271 116 Z"
+                                fill="#A96842"
+                            />
+
+
+                            <!-- HEAD -->
+
+                            <ellipse
+                                cx="202"
+                                cy="133"
+                                rx="101"
+                                ry="102"
+                                fill="url(#furMain)"
+                                stroke="#D2A063"
+                                stroke-width="1.5"
+                            />
+
+
+                            <!-- FOREHEAD HIGHLIGHTS -->
+
+                            <path
+                                d="M145 64 Q159 45 177 45
+                                   M188 41 Q205 34 220 45
+                                   M232 47 Q249 50 262 68"
+                                fill="none"
+                                stroke="#FFF0D0"
+                                stroke-width="6"
+                                stroke-linecap="round"
+                                opacity=".8"
+                            />
+
+
+                            <!-- FACE -->
+
+                            <ellipse
+                                cx="202"
+                                cy="171"
+                                rx="70"
+                                ry="53"
+                                fill="url(#furLight)"
+                            />
+
+
+                            <!-- CHEEKS -->
+
+                            <ellipse cx="136" cy="158" rx="23" ry="24" fill="#F8DDB1"/>
+                            <ellipse cx="268" cy="158" rx="23" ry="24" fill="#F8DDB1"/>
+
+
+                            <!-- EYEBROWS -->
+
+                            <path d="M142 109 Q158 99 174 108"
+                                  fill="none"
+                                  stroke="#A66B3D"
+                                  stroke-width="5"
+                                  stroke-linecap="round"/>
+
+                            <path d="M230 108 Q246 99 262 109"
+                                  fill="none"
+                                  stroke="#A66B3D"
+                                  stroke-width="5"
+                                  stroke-linecap="round"/>
+
+
+                            <!-- EYES -->
+
+                            <g class="dog-eyes">
+
+                                <ellipse cx="158" cy="130" rx="11" ry="15" fill="#38251E"/>
+                                <ellipse cx="246" cy="130" rx="11" ry="15" fill="#38251E"/>
+
+                                <circle cx="162" cy="125" r="4.5" fill="#FFFFFF"/>
+                                <circle cx="250" cy="125" r="4.5" fill="#FFFFFF"/>
+
+                                <circle cx="153" cy="135" r="2" fill="#FFFFFF"/>
+                                <circle cx="241" cy="135" r="2" fill="#FFFFFF"/>
+
+                            </g>
+
+
+                            <!-- MUZZLE -->
+
+                            <ellipse cx="180" cy="174" rx="36" ry="28" fill="#FFF4DD"/>
+                            <ellipse cx="224" cy="174" rx="36" ry="28" fill="#FFF4DD"/>
+
+
+                            <!-- NOSE -->
+
+                            <path
+                                d="M181 155
+                                   Q202 139 223 155
+                                   Q222 176 202 177
+                                   Q182 176 181 155 Z"
+                                fill="#39251E"
+                            />
+
+                            <ellipse cx="192" cy="153" rx="7" ry="4" fill="#80604E"/>
+
+
+                            <!-- MOUTH -->
+
+                            <path
+                                d="M202 174
+                                   Q202 191 184 194
+                                   Q164 197 159 181
+                                   Q159 215 202 219
+                                   Q245 215 245 181
+                                   Q240 197 220 194
+                                   Q202 191 202 174 Z"
+                                fill="#542B26"
+                            />
+
+
+                            <!-- TONGUE -->
+
+                            <path
+                                d="M182 195
+                                   Q202 187 222 195
+                                   Q224 216 202 219
+                                   Q180 216 182 195 Z"
+                                fill="#F47782"
+                            />
+
+                            <path
+                                d="M202 196 V213"
+                                stroke="#D94C61"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                            />
+
+
+                            <!-- BLUSH -->
+
+                            <ellipse cx="128" cy="173" rx="12" ry="7" fill="#EFA7A0" opacity=".35"/>
+                            <ellipse cx="276" cy="173" rx="12" ry="7" fill="#EFA7A0" opacity=".35"/>
+
+
+                            <!-- BANDANA -->
+
+                            <path
+                                d="M125 220
+                                   Q202 246 279 220
+                                   L250 282
+                                   Q202 302 154 282 Z"
+                                fill="url(#bandanaColor)"
+                                stroke="#D97706"
+                                stroke-width="2"
+                            />
+
+                            <path
+                                d="M154 228 Q202 243 250 228"
+                                fill="none"
+                                stroke="#FFE7A0"
+                                stroke-width="3"
+                                opacity=".7"
+                            />
+
+
+                            <!-- BANDANA PAW -->
+
+                            <g transform="translate(202 259)" fill="#FFF8E8">
+
+                                <ellipse cx="0" cy="7" rx="10" ry="8"/>
+                                <circle cx="-14" cy="-4" r="5"/>
+                                <circle cx="-5" cy="-12" r="5"/>
+                                <circle cx="5" cy="-12" r="5"/>
+                                <circle cx="14" cy="-4" r="5"/>
+
+                            </g>
+
+
+                            <!-- LEFT FRONT PAW -->
+
+                            <path
+                                d="M130 268
+                                   Q111 257 99 274
+                                   Q91 290 109 301
+                                   Q129 310 151 295
+                                   Q158 281 130 268 Z"
+                                fill="#F7DDAF"
+                                stroke="#D2A063"
+                                stroke-width="1.5"
+                            />
+
+
+                            <!-- RIGHT FRONT PAW -->
+
+                            <path
+                                d="M272 268
+                                   Q291 257 303 274
+                                   Q311 290 293 301
+                                   Q273 310 251 295
+                                   Q244 281 272 268 Z"
+                                fill="#F7DDAF"
+                                stroke="#D2A063"
+                                stroke-width="1.5"
+                            />
+
+
+                            <!-- WAVING ARM -->
+
+                            <g class="dog-wave-arm">
+
+                                <path
+                                    d="M269 226
+                                       Q300 218 309 186
+                                       Q315 165 300 154
+                                       Q284 147 278 169
+                                       L263 201
+                                       Q253 219 269 226 Z"
+                                    fill="url(#furMain)"
+                                    stroke="#D2A063"
+                                    stroke-width="2"
+                                />
+
+                                <ellipse
+                                    cx="299"
+                                    cy="153"
+                                    rx="24"
+                                    ry="23"
+                                    fill="#F7DDAF"
+                                    stroke="#D2A063"
+                                    stroke-width="2"
+                                />
+
+                                <path d="M284 143 Q278 128 287 126 Q298 125 297 143"
+                                      fill="#F7DDAF"
+                                      stroke="#D2A063"
+                                      stroke-width="2"/>
+
+                                <path d="M299 137 Q297 120 307 121 Q318 125 312 143"
+                                      fill="#F7DDAF"
+                                      stroke="#D2A063"
+                                      stroke-width="2"/>
+
+                                <path d="M313 145 Q321 132 329 140 Q335 150 318 158"
+                                      fill="#F7DDAF"
+                                      stroke="#D2A063"
+                                      stroke-width="2"/>
+
+                                <ellipse cx="300" cy="157" rx="7" ry="5" fill="#E8C18B"/>
+
+                            </g>
+
+                        </g>
+
+                    </svg>
 
                 </div>
 
-                <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
-                    Welcome back, pack!
+
+                <!-- PUPPY TEXT -->
+
+                <h1 class="puppy-heading">
+                    Hello, Pet Lover!
                 </h1>
 
-                <p class="text-slate-500 text-sm mt-1">
-                    Ready to manage your happy pets?
+                <p class="puppy-description">
+                    Welcome to We Care Pet Care. Your trusted companion
+                    for keeping your furry friends happy, healthy, and cared for.
                 </p>
 
-            </div>
+
+                <!-- DECORATIVE PAW -->
+
+                <div class="puppy-decoration two">
+                    <svg width="45" height="45" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 10a4 4 0 0 0-4 4c0 3 2.5 4.5 4 4.5s4-1.5 4-4.5a4 4 0 0 0-4-4z"/>
+                        <circle cx="6.5" cy="10" r="1.5"/>
+                        <circle cx="10" cy="7" r="1.5"/>
+                        <circle cx="14" cy="7" r="1.5"/>
+                        <circle cx="17.5" cy="10" r="1.5"/>
+                    </svg>
+                </div>
+
+            </section>
 
 
-            <!-- LOGIN FORM -->
-            <form
-                method="POST"
-                id="loginForm"
-                class="space-y-5"
-            >
+            <!-- =====================================
+                 RIGHT SIDE: LOGIN CARD
+            ====================================== -->
 
-                {% csrf_token %}
+            <section class="login-card">
 
-                <!-- LOGIN ERROR -->
-                {% if error %}
-                    <div
-                        role="alert"
-                        class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
-                    >
-                        {{ error }}
+                <!-- CARD HEADER -->
+
+                <div class="text-center mb-8">
+
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 mb-3 border border-amber-100 shadow-sm">
+
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            class="w-7 h-7"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 10a4 4 0 0 0-4 4c0 3 2.5 4.5 4 4.5s4-1.5 4-4.5a4 4 0 0 0-4-4z"/>
+                            <circle cx="6.5" cy="10" r="1.5"/>
+                            <circle cx="10" cy="7" r="1.5"/>
+                            <circle cx="14" cy="7" r="1.5"/>
+                            <circle cx="17.5" cy="10" r="1.5"/>
+                        </svg>
+
                     </div>
-                {% endif %}
 
+                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight">
+                        Welcome back, pack!
+                    </h2>
 
-                <!-- USERNAME -->
-                <div>
-
-                    <label
-                        for="username"
-                        class="block text-sm font-semibold text-slate-700 mb-1.5"
-                    >
-                        Username
-                    </label>
-
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        autocomplete="username"
-                        required
-                        autofocus
-                        class="w-full px-4 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-500/20 transition-all text-sm"
-                        placeholder="Enter your username"
-                    >
+                    <p class="text-slate-500 text-sm mt-1">
+                        Ready to manage your happy pets?
+                    </p>
 
                 </div>
 
 
-                <!-- PASSWORD -->
-                <div>
+                <!-- LOGIN FORM -->
 
-                    <div class="flex justify-between items-center mb-1.5">
+                <form
+                    method="POST"
+                    id="loginForm"
+                    class="space-y-5"
+                >
+
+                    {% csrf_token %}
+
+
+                    <!-- LOGIN ERROR -->
+
+                    {% if error %}
+
+                        <div
+                            role="alert"
+                            class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                        >
+                            {{ error }}
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- USERNAME -->
+
+                    <div>
+
+                        <label
+                            for="username"
+                            class="block text-sm font-semibold text-slate-700 mb-1.5"
+                        >
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            autocomplete="username"
+                            required
+                            autofocus
+                            class="w-full px-4 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-500/20 transition-all text-sm"
+                            placeholder="Enter your username"
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div>
 
                         <label
                             for="password"
-                            class="block text-sm font-semibold text-slate-700"
+                            class="block text-sm font-semibold text-slate-700 mb-1.5"
                         >
                             Password
                         </label>
 
+                        <div class="relative">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                autocomplete="current-password"
+                                required
+                                class="w-full pl-4 pr-12 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-500/20 transition-all text-sm"
+                                placeholder="Enter your password"
+                            >
+
+
+                            <!-- PASSWORD TOGGLE -->
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="password-toggle absolute inset-y-0 right-0 flex items-center justify-center px-4"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                                aria-controls="password"
+                                title="Show password"
+                            >
+
+                                <svg
+                                    id="eyeIcon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+
+
+                                <svg
+                                    id="eyeOffIcon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="w-5 h-5 hidden"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M3 3l18 18"/>
+                                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.5 15.5 0 0 1-4 4.7"/>
+                                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+                                </svg>
+
+                            </button>
+
+                        </div>
+
                     </div>
 
-                    <div class="relative">
 
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            autocomplete="current-password"
-                            required
-                            class="w-full pl-4 pr-12 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-500/20 transition-all text-sm"
-                            placeholder="Enter your password"
+                    <!-- SIGN IN BUTTON -->
+
+                    <button
+                        type="submit"
+                        id="signInButton"
+                        class="w-full flex items-center justify-center gap-2 bg-amber-600 text-white font-semibold text-sm py-3 px-4 rounded-xl hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition-all shadow-md shadow-amber-200/50 disabled:opacity-75 disabled:cursor-not-allowed"
+                    >
+
+                        <svg
+                            id="signInSpinner"
+                            class="hidden loading-spinner w-5 h-5"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
                         >
-
-
-                        <!-- PASSWORD TOGGLE -->
-                        <button
-                            type="button"
-                            id="togglePassword"
-                            class="password-toggle absolute inset-y-0 right-0 flex items-center justify-center px-4"
-                            aria-label="Show password"
-                            aria-pressed="false"
-                            aria-controls="password"
-                            title="Show password"
-                        >
-
-                            <!-- EYE ICON -->
-                            <svg
-                                id="eyeIcon"
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="none"
+                            <circle
+                                class="opacity-25"
+                                cx="12"
+                                cy="12"
+                                r="10"
                                 stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="w-5 h-5"
-                                aria-hidden="true"
-                            >
-                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
+                                stroke-width="4"
+                            ></circle>
+
+                            <path
+                                class="opacity-90"
+                                fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                            ></path>
+
+                        </svg>
+
+                        <span id="signInButtonText">
+                            Sign In
+                        </span>
+
+                    </button>
 
 
-                            <!-- EYE-OFF ICON -->
-                            <svg
-                                id="eyeOffIcon"
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                class="w-5 h-5 hidden"
-                                aria-hidden="true"
-                            >
-                                <path d="M3 3l18 18"/>
-                                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-                                <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.5 15.5 0 0 1-4 4.7"/>
-                                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
-                            </svg>
+                    <!-- LOADING MESSAGE -->
 
-                        </button>
+                    <p
+                        id="signInLoadingMessage"
+                        class="hidden text-center text-xs text-slate-500 mt-3"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Please wait while we verify your account...
+                    </p>
 
-                    </div>
+                </form>
 
 
-                    <!-- FORGOT PASSWORD -->
-                    {% comment %} <div class="flex justify-end mt-2">
+                <!-- SIGNUP LINK -->
+
+                <div class="text-center mt-6 pt-5 border-t border-slate-100">
+
+                    <p class="text-sm text-slate-600">
+
+                        Don't have an account?
 
                         <a
-                            href="{% url 'password_reset' %}"
-                            class="text-sm font-semibold text-amber-700 hover:text-amber-800 hover:underline transition-colors"
+                            href="{% url 'signup' %}"
+                            class="font-semibold text-amber-600 hover:text-amber-700 transition-colors"
                         >
-                            Forgot password?
+                            Create one
                         </a>
 
-                    </div> {% endcomment %}
+                    </p>
 
                 </div>
 
-
-                <!-- SIGN IN BUTTON -->
-                <button
-                    type="submit"
-                    id="signInButton"
-                    class="w-full flex items-center justify-center gap-2 bg-amber-600 text-white font-semibold text-sm py-3 px-4 rounded-xl hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition-all shadow-md shadow-amber-200/50 disabled:opacity-75 disabled:cursor-not-allowed"
-                >
-
-                    <!-- LOADING SPINNER -->
-                    <svg
-                        id="signInSpinner"
-                        class="hidden loading-spinner w-5 h-5"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
-                        <circle
-                            class="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            stroke-width="4"
-                        ></circle>
-
-                        <path
-                            class="opacity-90"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                        ></path>
-
-                    </svg>
-
-                    <span id="signInButtonText">
-                        Sign In
-                    </span>
-
-                </button>
-
-
-                <!-- LOADING MESSAGE -->
-                <p
-                    id="signInLoadingMessage"
-                    class="hidden text-center text-xs text-slate-500 mt-3"
-                    role="status"
-                    aria-live="polite"
-                >
-                    Please wait while we verify your account...
-                </p>
-
-            </form>
-
-
-            <!-- SIGNUP LINK -->
-            <div class="text-center mt-6 pt-5 border-t border-slate-100">
-
-                <p class="text-sm text-slate-600">
-                    Don't have an account?
-
-                    <a
-                        href="{% url 'signup' %}"
-                        class="font-semibold text-amber-600 hover:text-amber-700 transition-colors"
-                    >
-                        Create one
-                    </a>
-                </p>
-
-            </div>
+            </section>
 
         </div>
 
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
     <footer class="w-full bg-white/90 backdrop-blur-md border-t border-amber-100 mt-auto">
 
         <div class="max-w-7xl mx-auto px-6 md:px-12 py-8">
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
 
-
                 <!-- BRAND -->
+
                 <div class="text-center md:text-left">
 
                     <h2 class="text-lg font-extrabold text-slate-900">
@@ -435,6 +1233,7 @@
 
 
                 <!-- PHONE -->
+
                 <div class="flex items-center justify-center gap-3">
 
                     <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-100">
@@ -474,6 +1273,7 @@
 
 
                 <!-- ADDRESS -->
+
                 <div class="flex items-center justify-center gap-3">
 
                     <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-100">
@@ -514,6 +1314,7 @@
 
 
             <!-- COPYRIGHT -->
+
             <div class="border-t border-slate-100 mt-6 pt-5 text-center">
 
                 <p class="text-xs text-slate-500">
@@ -528,7 +1329,10 @@
     </footer>
 
 
-    <!-- FULL-PAGE LOGIN LOADING OVERLAY -->
+    <!-- =========================================
+         FULL-PAGE LOGIN LOADING OVERLAY
+    ========================================== -->
+
     <div
         id="loginLoadingOverlay"
         class="hidden fixed inset-0 z-50 bg-[#FAF6F0]/80 backdrop-blur-sm items-center justify-center p-6 loading-overlay"
@@ -537,7 +1341,6 @@
 
         <div class="bg-white rounded-3xl border border-amber-100 shadow-xl shadow-amber-900/10 p-8 text-center max-w-xs w-full">
 
-            <!-- OVERLAY SPINNER -->
             <div class="flex justify-center mb-5">
 
                 <svg
@@ -574,7 +1377,9 @@
             </p>
 
             <div class="mt-5 h-1.5 w-full rounded-full bg-amber-100 overflow-hidden">
+
                 <div class="h-full w-2/3 rounded-full bg-amber-600 animate-pulse"></div>
+
             </div>
 
         </div>
@@ -582,7 +1387,10 @@
     </div>
 
 
-    <!-- PASSWORD TOGGLE AND LOGIN LOADING SCRIPT -->
+    <!-- =========================================
+         PASSWORD TOGGLE AND LOGIN SCRIPT
+    ========================================== -->
+
     <script>
         document.addEventListener("DOMContentLoaded", function () {
 
@@ -601,6 +1409,7 @@
 
             const eyeOffIcon =
                 document.getElementById("eyeOffIcon");
+
 
             if (
                 passwordInput &&
@@ -686,18 +1495,15 @@
 
                 loginForm.addEventListener("submit", function (event) {
 
-                    // Keep the browser's native required-field validation.
                     if (!loginForm.checkValidity()) {
                         return;
                     }
 
-                    // Prevent duplicate submissions.
                     if (signInButton.disabled) {
                         event.preventDefault();
                         return;
                     }
 
-                    // Disable the button and show its spinner.
                     signInButton.disabled = true;
 
                     signInSpinner.classList.remove("hidden");
@@ -713,18 +1519,19 @@
                         loadingMessage.classList.remove("hidden");
                     }
 
-                    // Display the full-page overlay.
                     if (loadingOverlay) {
+
                         loadingOverlay.classList.remove("hidden");
+
                         loadingOverlay.classList.add("flex");
+
                         loadingOverlay.setAttribute(
                             "aria-hidden",
                             "false"
                         );
+
                     }
 
-                    // Allow the browser to submit the form normally.
-                    // Django will authenticate and redirect the user.
                 });
 
             }

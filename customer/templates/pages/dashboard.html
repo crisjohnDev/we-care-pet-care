@@ -5,6 +5,10 @@
 {% block content %}
 
 <style>
+    /* =====================================================
+       1. MAIN CHAT LAYOUT
+    ===================================================== */
+
     .chat-page {
         width: 100%;
         max-width: 100%;
@@ -17,7 +21,7 @@
 
     .chat-workspace {
         width: 100%;
-        max-width: 896px;
+        max-width: 1050px;
         margin-inline: auto;
         padding: 16px 24px 0;
         flex: 1;
@@ -75,9 +79,9 @@
         justify-content: center;
         flex-shrink: 0;
         border-radius: 12px;
-        transition: background-color 0.2s ease,
-                    border-color 0.2s ease,
-                    color 0.2s ease;
+        transition: background-color .2s ease,
+                    border-color .2s ease,
+                    color .2s ease;
         -webkit-tap-highlight-color: transparent;
     }
 
@@ -105,13 +109,6 @@
         outline: none;
     }
 
-    .feature-card {
-        min-width: 0;
-        text-align: left;
-        overflow-wrap: anywhere;
-        -webkit-tap-highlight-color: transparent;
-    }
-
     .chat-header,
     .chat-form {
         min-width: 0;
@@ -121,172 +118,267 @@
         object-fit: cover;
     }
 
-    @media (max-width: 768px) {
-        .chat-workspace {
-            padding: 12px 16px 0;
+    /* =====================================================
+       2. NEW WELCOME SCREEN
+    ===================================================== */
+
+    .welcome-section {
+        width: 100%;
+        max-width: 1000px;
+        margin: auto;
+        padding: 24px 8px;
+    }
+
+    .welcome-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+        align-items: center;
+        gap: 28px;
+        width: 100%;
+    }
+
+    /* LEFT SIDE */
+
+    .welcome-content {
+        min-width: 0;
+        text-align: left;
+    }
+
+    .welcome-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 13px;
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        border-radius: 999px;
+        color: #b45309;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        margin-bottom: 20px;
+    }
+
+    .welcome-label-dot {
+        width: 7px;
+        height: 7px;
+        background: #22c55e;
+        border-radius: 50%;
+        box-shadow: 0 0 0 4px #dcfce7;
+    }
+
+    .welcome-title {
+        font-size: clamp(28px, 3.5vw, 40px);
+        line-height: 1.15;
+        font-weight: 800;
+        color: #1e293b;
+        letter-spacing: -.04em;
+    }
+
+    .welcome-brand {
+        font-size: clamp(29px, 3.6vw, 42px);
+        line-height: 1.15;
+        font-weight: 900;
+        letter-spacing: -.045em;
+        margin-top: 5px;
+    }
+
+    .welcome-description {
+        max-width: 470px;
+        margin-top: 17px;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    /* =====================================================
+       3. PUPPY ILLUSTRATION PANEL
+    ===================================================== */
+
+    .welcome-puppy-panel {
+        position: relative;
+        min-width: 0;
+        min-height: 390px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: linear-gradient(
+            145deg,
+            #fff9f0 0%,
+            #ffedd5 100%
+        );
+        border: 1px solid #f7dfc3;
+        border-radius: 28px;
+        padding: 20px;
+        isolation: isolate;
+    }
+
+    .welcome-puppy-panel::before {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        top: -85px;
+        right: -70px;
+        border-radius: 50%;
+        background: rgba(251, 191, 36, .14);
+        z-index: -1;
+    }
+
+    .welcome-puppy-panel::after {
+        content: "";
+        position: absolute;
+        width: 160px;
+        height: 160px;
+        bottom: -65px;
+        left: -45px;
+        border-radius: 50%;
+        background: rgba(217, 119, 6, .08);
+        z-index: -1;
+    }
+
+    .puppy-illustration {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 330px;
+        height: auto;
+        overflow: visible;
+        animation: puppyFloat 4s ease-in-out infinite;
+        filter: drop-shadow(
+            0 15px 15px rgba(120, 53, 15, .12)
+        );
+    }
+
+    .puppy-caption {
+        position: absolute;
+        z-index: 3;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: 90%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 16px;
+        background: rgba(255,255,255,.93);
+        border: 1px solid #fde2c5;
+        border-radius: 999px;
+        color: #92400e;
+        font-size: 11px;
+        font-weight: 700;
+        box-shadow: 0 5px 15px rgba(120,53,15,.07);
+    }
+
+    .puppy-sparkle {
+        position: absolute;
+        color: #f59e0b;
+        z-index: 1;
+        animation: sparkle 3s ease-in-out infinite;
+    }
+
+    .puppy-sparkle-one {
+        top: 18%;
+        left: 12%;
+    }
+
+    .puppy-sparkle-two {
+        top: 28%;
+        right: 10%;
+        animation-delay: .8s;
+    }
+
+    .puppy-sparkle-three {
+        bottom: 22%;
+        left: 15%;
+        animation-delay: 1.5s;
+    }
+
+    @keyframes puppyFloat {
+        0%, 100% {
+            transform: translateY(0);
         }
 
-        .chat-messages {
-            padding-right: 2px;
-        }
-
-        .chat-bubble {
-            max-width: 88%;
-        }
-
-        .chat-input-panel {
-            margin-bottom: 12px;
+        50% {
+            transform: translateY(-9px);
         }
     }
 
-    @media (max-width: 640px) {
-        .chat-page {
-            min-height: 0;
+    @keyframes sparkle {
+        0%, 100% {
+            opacity: .4;
+            transform: scale(.85);
         }
 
-        .chat-workspace {
-            padding: 10px 10px 0;
-        }
-
-        .chat-messages {
-            padding-bottom: 12px;
-            scroll-padding-bottom: 12px;
-        }
-
-        .chat-bubble {
-            max-width: calc(100% - 4px);
-            padding: 11px 13px;
-            border-radius: 16px;
-        }
-
-        .chat-input-panel {
-            padding: 10px;
-            margin-bottom: max(8px, env(safe-area-inset-bottom));
-            border-radius: 17px;
-        }
-
-        .chat-action-button {
-            width: 38px;
-            height: 40px;
-            border-radius: 10px;
-        }
-
-        .chat-action-button svg {
-            width: 19px;
-            height: 19px;
-        }
-
-        .chat-textarea {
-            min-height: 40px;
-            max-height: 112px;
-            padding: 10px 11px;
-            font-size: 16px;
-            border-radius: 11px;
-        }
-
-        .chat-feature-grid {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 10px;
-        }
-
-        .feature-card {
-            padding: 14px;
-            border-radius: 15px;
-        }
-
-        .welcome-section {
-            padding-top: 18px;
-            padding-bottom: 20px;
-        }
-
-        .welcome-icon {
-            width: 64px;
-            height: 64px;
-            margin-bottom: 18px;
-            border-radius: 22px;
-        }
-
-        .welcome-icon svg {
-            width: 38px;
-            height: 38px;
-        }
-
-        .welcome-title {
-            font-size: 26px;
-            line-height: 1.2;
-        }
-
-        .welcome-description {
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .chat-header {
-            min-height: 56px;
-            height: auto;
-            padding: 8px 12px;
-            gap: 8px;
-        }
-
-        .chat-header-title {
-            font-size: 13px;
-        }
-
-        .chat-header-subtitle {
-            font-size: 10px;
-            text-align: right;
-            max-width: 125px;
-            line-height: 1.4;
-        }
-
-        .chat-preview-image {
-            width: 48px;
-            height: 48px;
-        }
-
-        .chat-preview-description {
-            font-size: 9px;
-        }
-
-        .chat-disclaimer {
-            font-size: 9px;
-            line-height: 1.5;
+        50% {
+            opacity: 1;
+            transform: scale(1.15);
         }
     }
 
-    @media (max-width: 360px) {
-        .chat-workspace {
-            padding-inline: 8px;
-        }
+    /* =====================================================
+       4. FEATURE CARDS
+    ===================================================== */
 
-        .chat-input-panel {
-            padding: 8px;
-        }
-
-        .chat-action-button {
-            width: 34px;
-            height: 38px;
-        }
-
-        .chat-form {
-            gap: 5px;
-        }
-
-        .welcome-title {
-            font-size: 23px;
-        }
-
-        .welcome-brand {
-            font-size: 25px;
-        }
-
-        .chat-header-subtitle {
-            max-width: 95px;
-            font-size: 9px;
-        }
+    .chat-feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        margin-top: 25px;
     }
 
-    /* DOG BREED ANALYSIS */
+    .feature-card {
+        display: block;
+        min-width: 0;
+        width: 100%;
+        text-align: left;
+        overflow-wrap: anywhere;
+        padding: 14px;
+        background: #fff;
+        border: 1px solid #f3e8d5;
+        border-radius: 15px;
+        transition: border-color .2s ease,
+                    box-shadow .2s ease,
+                    transform .2s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .feature-card:hover {
+        border-color: #fbbf24;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(180, 83, 9, .07);
+    }
+
+    .feature-icon {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-bottom: 11px;
+    }
+
+    .feature-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #334155;
+    }
+
+    .feature-description {
+        font-size: 10px;
+        line-height: 1.6;
+        color: #94a3b8;
+        margin-top: 4px;
+    }
+
+    /* =====================================================
+       5. DOG BREED ANALYSIS
+    ===================================================== */
+
     .breed-analysis {
         width: 100%;
         min-width: 0;
@@ -343,7 +435,7 @@
         height: 100%;
         width: 0;
         border-radius: 999px;
-        transition: width 0.8s ease;
+        transition: width .8s ease;
     }
 
     .breed-disclaimer {
@@ -353,7 +445,91 @@
         margin-top: 12px;
     }
 
-    @media (max-width: 640px) {
+    /* =====================================================
+       6. TABLET RESPONSIVENESS
+    ===================================================== */
+
+    @media (max-width: 900px) {
+        .chat-workspace {
+            max-width: 100%;
+            padding-inline: 18px;
+        }
+
+        .welcome-layout {
+            gap: 20px;
+        }
+
+        .welcome-puppy-panel {
+            min-height: 350px;
+        }
+
+        .puppy-illustration {
+            max-width: 290px;
+        }
+
+        .feature-card {
+            padding: 12px;
+        }
+    }
+
+    /* =====================================================
+       7. MOBILE RESPONSIVENESS
+    ===================================================== */
+
+    @media (max-width: 768px) {
+        .chat-workspace {
+            padding: 12px 16px 0;
+        }
+
+        .chat-messages {
+            padding-right: 2px;
+        }
+
+        .chat-bubble {
+            max-width: 88%;
+        }
+
+        .chat-input-panel {
+            margin-bottom: 12px;
+        }
+
+        .welcome-section {
+            max-width: 560px;
+            padding: 20px 5px 25px;
+        }
+
+        .welcome-layout {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 23px;
+        }
+
+        .welcome-puppy-panel {
+            grid-row: 1;
+            min-height: 280px;
+            border-radius: 24px;
+        }
+
+        .puppy-illustration {
+            max-width: 240px;
+        }
+
+        .welcome-content {
+            grid-row: 2;
+            text-align: center;
+        }
+
+        .welcome-description {
+            margin-inline: auto;
+        }
+
+        .welcome-label {
+            margin-bottom: 15px;
+        }
+
+        .chat-feature-grid {
+            text-align: left;
+        }
+
         .breed-analysis-title {
             font-size: 12px;
         }
@@ -367,11 +543,201 @@
             height: 8px;
         }
     }
+
+    @media (max-width: 640px) {
+        .chat-page {
+            min-height: 0;
+        }
+
+        .chat-workspace {
+            padding: 10px 10px 0;
+        }
+
+        .chat-messages {
+            padding-bottom: 12px;
+            scroll-padding-bottom: 12px;
+        }
+
+        .chat-bubble {
+            max-width: calc(100% - 4px);
+            padding: 11px 13px;
+            border-radius: 16px;
+        }
+
+        .chat-input-panel {
+            padding: 10px;
+            margin-bottom: max(8px, env(safe-area-inset-bottom));
+            border-radius: 17px;
+        }
+
+        .chat-action-button {
+            width: 38px;
+            height: 40px;
+            border-radius: 10px;
+        }
+
+        .chat-action-button svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .chat-textarea {
+            min-height: 40px;
+            max-height: 112px;
+            padding: 10px 11px;
+            font-size: 16px;
+            border-radius: 11px;
+        }
+
+        .chat-header {
+            min-height: 56px;
+            height: auto;
+            padding: 8px 12px;
+            gap: 8px;
+        }
+
+        .chat-header-title {
+            font-size: 13px;
+        }
+
+        .chat-header-subtitle {
+            font-size: 10px;
+            text-align: right;
+            max-width: 125px;
+            line-height: 1.4;
+        }
+
+        .chat-preview-image {
+            width: 48px;
+            height: 48px;
+        }
+
+        .chat-preview-description {
+            font-size: 9px;
+        }
+
+        .chat-disclaimer {
+            font-size: 9px;
+            line-height: 1.5;
+        }
+
+        .welcome-section {
+            padding-top: 14px;
+            padding-bottom: 18px;
+        }
+
+        .welcome-puppy-panel {
+            min-height: 225px;
+            padding: 12px;
+            border-radius: 22px;
+        }
+
+        .puppy-illustration {
+            max-width: 195px;
+        }
+
+        .puppy-caption {
+            bottom: 10px;
+            font-size: 9px;
+            padding: 7px 12px;
+        }
+
+        .welcome-title {
+            font-size: 26px;
+        }
+
+        .welcome-brand {
+            font-size: 28px;
+        }
+
+        .welcome-description {
+            font-size: 12px;
+            line-height: 1.75;
+        }
+
+        .chat-feature-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            padding: 12px;
+            border-radius: 13px;
+        }
+
+        .feature-icon {
+            width: 34px;
+            height: 34px;
+            margin-bottom: 9px;
+        }
+
+        .feature-title {
+            font-size: 11px;
+        }
+
+        .feature-description {
+            font-size: 9px;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .chat-workspace {
+            padding-inline: 8px;
+        }
+
+        .chat-input-panel {
+            padding: 8px;
+        }
+
+        .chat-action-button {
+            width: 34px;
+            height: 38px;
+        }
+
+        .chat-form {
+            gap: 5px;
+        }
+
+        .welcome-title {
+            font-size: 23px;
+        }
+
+        .welcome-brand {
+            font-size: 25px;
+        }
+
+        .chat-header-subtitle {
+            max-width: 95px;
+            font-size: 9px;
+        }
+
+        .chat-feature-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .puppy-illustration,
+        .puppy-sparkle {
+            animation: none;
+        }
+
+        .feature-card,
+        .breed-progress-fill {
+            transition: none;
+        }
+    }
 </style>
 
 <div class="chat-page">
 
+    <!-- =====================================================
+         CHAT HEADER
+    ====================================================== -->
+
     <header class="chat-header h-16 bg-white/80 backdrop-blur-md border-b border-amber-100/60 px-4 md:px-8 flex items-center justify-between shrink-0 z-20">
+
         <div class="flex items-center min-w-0">
             <h2 class="chat-header-title text-sm font-semibold text-slate-800 truncate">
                 AI Care Assistant
@@ -383,7 +749,12 @@
                 Pet health and care assistance
             </span>
         </div>
+
     </header>
+
+    <!-- =====================================================
+         CHAT WORKSPACE
+    ====================================================== -->
 
     <div class="chat-workspace">
 
@@ -402,9 +773,15 @@
                     {% if message.role == "user" %}
 
                         <div class="flex justify-end min-w-0">
+
                             <div class="chat-bubble bg-amber-600 text-white px-4 py-3 rounded-2xl shadow-sm">
-                                <div class="message-text text-sm">{{ message.message }}</div>
+
+                                <div class="message-text text-sm">
+                                    {{ message.message }}
+                                </div>
+
                             </div>
+
                         </div>
 
                     {% elif message.role == "assistant" %}
@@ -412,6 +789,7 @@
                         <div class="flex items-start gap-2 sm:gap-3 min-w-0">
 
                             <div class="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
+
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     viewBox="0 0 24 24"
@@ -425,10 +803,15 @@
                                     <circle cx="14" cy="7" r="1.5"/>
                                     <circle cx="17.5" cy="10" r="1.5"/>
                                 </svg>
+
                             </div>
 
                             <div class="chat-bubble bg-white border border-amber-100 rounded-2xl px-4 py-3 shadow-sm">
-                                <div class="message-text text-sm text-slate-700">{{ message.message }}</div>
+
+                                <div class="message-text text-sm text-slate-700">
+                                    {{ message.message }}
+                                </div>
+
                             </div>
 
                         </div>
@@ -439,121 +822,639 @@
 
             {% else %}
 
-                <div
-                    id="welcome-message"
-                    class="welcome-section py-8 md:py-12 text-center max-w-2xl mx-auto"
-                >
+                <!-- =================================================
+                     NEW PUPPY WELCOME SCREEN
+                ================================================== -->
 
-                    <div class="welcome-icon w-20 h-20 md:w-24 md:h-24 mx-auto rounded-3xl bg-amber-50 border border-amber-200 flex items-center justify-center shadow-sm mb-6">
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 64 64"
-                            class="w-12 h-12 md:w-14 md:h-14 text-amber-600"
-                            fill="currentColor"
-                            aria-hidden="true"
-                        >
-                            <path d="M32 23c-6 0-11 5-11 11 0 8 6 12 11 12s11-4 11-12c0-6-5-11-11-11z"/>
-                            <circle cx="18" cy="22" r="5"/>
-                            <circle cx="28" cy="14" r="5"/>
-                            <circle cx="36" cy="14" r="5"/>
-                            <circle cx="46" cy="22" r="5"/>
-                        </svg>
+                <div id="welcome-message" class="welcome-section">
+
+                    <div class="welcome-layout">
+
+                        <!-- =========================================
+                             LEFT: WELCOME CONTENT
+                        ========================================== -->
+
+                        <div class="welcome-content">
+
+                            <div class="welcome-label">
+                                <span class="welcome-label-dot"></span>
+                                YOUR AI PET CARE COMPANION
+                            </div>
+
+                            <h1 class="welcome-title">
+                                Welcome to
+                            </h1>
+
+                            <h2 class="welcome-brand">
+                                <span class="text-slate-900">We Care</span>
+                                <span class="text-amber-600">Pet Care</span>
+                            </h2>
+
+                            <p class="welcome-description">
+                                Your furry friend's health and happiness matter.
+                                Ask questions, identify dog breeds, explore
+                                nutrition tips, and get helpful pet care
+                                guidance with your AI-powered assistant.
+                            </p>
+
+                            <!-- FEATURE CARDS -->
+
+                            <div class="chat-feature-grid">
+
+                                <!-- HEALTH ADVICE -->
+
+                                <button
+                                    type="button"
+                                    onclick="fillPrompt('My dog is not eating. What should I do?')"
+                                    class="feature-card"
+                                >
+
+                                    <div class="feature-icon bg-amber-100 text-amber-600">
+
+                                        <svg
+                                            class="w-5 h-5"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M6 3v5a4 4 0 008 0V3M10 14v2a4 4 0 104 4"
+                                            />
+                                        </svg>
+
+                                    </div>
+
+                                    <h3 class="feature-title">
+                                        Health Advice
+                                    </h3>
+
+                                    <p class="feature-description">
+                                        Ask about symptoms and receive AI guidance.
+                                    </p>
+
+                                </button>
+
+                                <!-- CAMERA -->
+
+                                <button
+                                    type="button"
+                                    onclick="openCamera()"
+                                    class="feature-card"
+                                >
+
+                                    <div class="feature-icon bg-orange-100 text-orange-600">
+
+                                        <svg
+                                            class="w-5 h-5"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M4 8h3l2-3h6l2 3h3v11H4z"
+                                            />
+                                            <circle cx="12" cy="13" r="3"/>
+                                        </svg>
+
+                                    </div>
+
+                                    <h3 class="feature-title">
+                                        Live Camera
+                                    </h3>
+
+                                    <p class="feature-description">
+                                        Take a photo of your pet for AI analysis.
+                                    </p>
+
+                                </button>
+
+                                <!-- NUTRITION -->
+
+                                <button
+                                    type="button"
+                                    onclick="fillPrompt('What food is best for my puppy?')"
+                                    class="feature-card"
+                                >
+
+                                    <div class="feature-icon bg-yellow-100 text-yellow-600">
+
+                                        <svg
+                                            class="w-5 h-5"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M4 12h16a8 8 0 01-16 0z"
+                                            />
+                                        </svg>
+
+                                    </div>
+
+                                    <h3 class="feature-title">
+                                        Nutrition Tips
+                                    </h3>
+
+                                    <p class="feature-description">
+                                        Discover helpful pet nutrition advice.
+                                    </p>
+
+                                </button>
+
+                                <!-- BREED IDENTIFICATION -->
+
+                                <button
+                                    type="button"
+                                    onclick="fillPrompt('How can I identify my dog breed?')"
+                                    class="feature-card"
+                                >
+
+                                    <div class="feature-icon bg-rose-100 text-rose-600">
+
+                                        <svg
+                                            class="w-5 h-5"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <circle cx="12" cy="12" r="9"/>
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M12 8v4l3 2"
+                                            />
+                                        </svg>
+
+                                    </div>
+
+                                    <h3 class="feature-title">
+                                        Breed Identification
+                                    </h3>
+
+                                    <p class="feature-description">
+                                        Learn more about your dog's breed.
+                                    </p>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- =========================================
+                             RIGHT: CARTOON PUPPY
+                        ========================================== -->
+
+                        <div class="welcome-puppy-panel">
+
+                            <!-- Decorative sparkles -->
+
+                            <svg
+                                class="puppy-sparkle puppy-sparkle-one"
+                                width="25"
+                                height="25"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z"/>
+                            </svg>
+
+                            <svg
+                                class="puppy-sparkle puppy-sparkle-two"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z"/>
+                            </svg>
+
+                            <svg
+                                class="puppy-sparkle puppy-sparkle-three"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z"/>
+                            </svg>
+
+                            <!-- PUPPY SVG -->
+
+                            <svg
+                                class="puppy-illustration"
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 400 420"
+                                fill="none"
+                                role="img"
+                                aria-label="Cute golden cartoon puppy"
+                            >
+
+                                <defs>
+
+                                    <linearGradient
+                                        id="puppyBody"
+                                        x1="100"
+                                        y1="80"
+                                        x2="300"
+                                        y2="370"
+                                        gradientUnits="userSpaceOnUse"
+                                    >
+                                        <stop stop-color="#FCD99B"/>
+                                        <stop offset="1" stop-color="#D99545"/>
+                                    </linearGradient>
+
+                                    <linearGradient
+                                        id="puppyFace"
+                                        x1="130"
+                                        y1="80"
+                                        x2="270"
+                                        y2="260"
+                                        gradientUnits="userSpaceOnUse"
+                                    >
+                                        <stop stop-color="#FFE6B8"/>
+                                        <stop offset="1" stop-color="#F2BD76"/>
+                                    </linearGradient>
+
+                                    <linearGradient
+                                        id="puppyEar"
+                                        x1="90"
+                                        y1="120"
+                                        x2="160"
+                                        y2="240"
+                                        gradientUnits="userSpaceOnUse"
+                                    >
+                                        <stop stop-color="#B97536"/>
+                                        <stop offset="1" stop-color="#88502C"/>
+                                    </linearGradient>
+
+                                    <filter
+                                        id="puppyShadow"
+                                        x="30"
+                                        y="20"
+                                        width="340"
+                                        height="390"
+                                    >
+                                        <feGaussianBlur stdDeviation="7"/>
+                                    </filter>
+
+                                </defs>
+
+                                <!-- GROUND SHADOW -->
+
+                                <ellipse
+                                    cx="200"
+                                    cy="378"
+                                    rx="112"
+                                    ry="15"
+                                    fill="#B77935"
+                                    opacity=".15"
+                                    filter="url(#puppyShadow)"
+                                />
+
+                                <!-- TAIL -->
+
+                                <path
+                                    d="M276 286C321 275 328 307 306 328C295 339 281 335 278 325"
+                                    stroke="#C88742"
+                                    stroke-width="22"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M276 286C321 275 328 307 306 328"
+                                    stroke="#EAB56F"
+                                    stroke-width="11"
+                                    stroke-linecap="round"
+                                />
+
+                                <!-- BODY -->
+
+                                <path
+                                    d="M117 255C119 213 151 190 200 190C249 190 281 217 286 271L290 330C291 356 272 367 247 367H148C123 367 108 352 111 329L117 255Z"
+                                    fill="url(#puppyBody)"
+                                />
+
+                                <!-- BELLY -->
+
+                                <path
+                                    d="M146 275C151 250 171 240 200 240C229 240 249 251 254 277L260 338C260 351 248 357 231 357H170C153 357 140 350 141 336L146 275Z"
+                                    fill="#FFE6BD"
+                                />
+
+                                <!-- BACK LEGS -->
+
+                                <path
+                                    d="M115 322C105 344 112 369 139 372H172C186 371 189 357 180 345L156 314L115 322Z"
+                                    fill="#DDA15A"
+                                />
+
+                                <path
+                                    d="M223 345C216 357 222 371 239 372H271C293 371 297 350 283 331L258 311L223 345Z"
+                                    fill="#DDA15A"
+                                />
+
+                                <!-- PAWS -->
+
+                                <ellipse
+                                    cx="148"
+                                    cy="366"
+                                    rx="36"
+                                    ry="12"
+                                    fill="#F6D29C"
+                                />
+
+                                <ellipse
+                                    cx="257"
+                                    cy="366"
+                                    rx="36"
+                                    ry="12"
+                                    fill="#F6D29C"
+                                />
+
+                                <!-- EARS -->
+
+                                <path
+                                    d="M123 100C88 80 66 117 77 177C84 215 110 239 137 222C158 207 148 134 123 100Z"
+                                    fill="url(#puppyEar)"
+                                />
+
+                                <path
+                                    d="M277 100C312 80 334 117 323 177C316 215 290 239 263 222C242 207 252 134 277 100Z"
+                                    fill="url(#puppyEar)"
+                                />
+
+                                <!-- INNER EARS -->
+
+                                <path
+                                    d="M115 125C96 116 91 145 102 178C109 200 122 208 132 194C140 181 129 140 115 125Z"
+                                    fill="#C98468"
+                                    opacity=".8"
+                                />
+
+                                <path
+                                    d="M285 125C304 116 309 145 298 178C291 200 278 208 268 194C260 181 271 140 285 125Z"
+                                    fill="#C98468"
+                                    opacity=".8"
+                                />
+
+                                <!-- HEAD -->
+
+                                <path
+                                    d="M105 153C105 86 144 52 200 52C256 52 295 86 295 153C295 222 256 259 200 259C144 259 105 222 105 153Z"
+                                    fill="url(#puppyFace)"
+                                />
+
+                                <!-- FOREHEAD HIGHLIGHT -->
+
+                                <path
+                                    d="M160 75C178 62 220 62 240 76"
+                                    stroke="#FFF0D2"
+                                    stroke-width="10"
+                                    stroke-linecap="round"
+                                    opacity=".8"
+                                />
+
+                                <!-- EYE PATCHES -->
+
+                                <ellipse
+                                    cx="157"
+                                    cy="158"
+                                    rx="32"
+                                    ry="27"
+                                    fill="#F6D4A2"
+                                    opacity=".8"
+                                />
+
+                                <ellipse
+                                    cx="243"
+                                    cy="158"
+                                    rx="32"
+                                    ry="27"
+                                    fill="#F6D4A2"
+                                    opacity=".8"
+                                />
+
+                                <!-- EYES -->
+
+                                <ellipse
+                                    cx="159"
+                                    cy="155"
+                                    rx="10"
+                                    ry="13"
+                                    fill="#49301F"
+                                />
+
+                                <ellipse
+                                    cx="241"
+                                    cy="155"
+                                    rx="10"
+                                    ry="13"
+                                    fill="#49301F"
+                                />
+
+                                <circle cx="162" cy="150" r="4" fill="white"/>
+                                <circle cx="244" cy="150" r="4" fill="white"/>
+
+                                <!-- EYEBROWS -->
+
+                                <path
+                                    d="M143 133C152 126 166 126 175 132"
+                                    stroke="#B77942"
+                                    stroke-width="4"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M225 132C234 126 248 126 257 133"
+                                    stroke="#B77942"
+                                    stroke-width="4"
+                                    stroke-linecap="round"
+                                />
+
+                                <!-- MUZZLE -->
+
+                                <ellipse
+                                    cx="200"
+                                    cy="194"
+                                    rx="52"
+                                    ry="39"
+                                    fill="#FFF0D9"
+                                />
+
+                                <ellipse
+                                    cx="172"
+                                    cy="190"
+                                    rx="22"
+                                    ry="18"
+                                    fill="#FFF5E8"
+                                />
+
+                                <ellipse
+                                    cx="228"
+                                    cy="190"
+                                    rx="22"
+                                    ry="18"
+                                    fill="#FFF5E8"
+                                />
+
+                                <!-- NOSE -->
+
+                                <path
+                                    d="M184 177C184 167 216 167 216 177C216 188 205 196 200 196C195 196 184 188 184 177Z"
+                                    fill="#49301F"
+                                />
+
+                                <ellipse
+                                    cx="193"
+                                    cy="175"
+                                    rx="5"
+                                    ry="3"
+                                    fill="#A98A79"
+                                />
+
+                                <!-- MOUTH -->
+
+                                <path
+                                    d="M200 195V208"
+                                    stroke="#70442E"
+                                    stroke-width="4"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M200 208C189 222 178 215 174 209"
+                                    stroke="#70442E"
+                                    stroke-width="3.5"
+                                    stroke-linecap="round"
+                                />
+
+                                <path
+                                    d="M200 208C211 222 222 215 226 209"
+                                    stroke="#70442E"
+                                    stroke-width="3.5"
+                                    stroke-linecap="round"
+                                />
+
+                                <!-- TONGUE -->
+
+                                <path
+                                    d="M190 216C190 236 210 236 210 216"
+                                    fill="#F47B75"
+                                />
+
+                                <path
+                                    d="M200 220V229"
+                                    stroke="#D85B62"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                />
+
+                                <!-- CHEEKS -->
+
+                                <ellipse
+                                    cx="139"
+                                    cy="194"
+                                    rx="13"
+                                    ry="7"
+                                    fill="#EF9B83"
+                                    opacity=".35"
+                                />
+
+                                <ellipse
+                                    cx="261"
+                                    cy="194"
+                                    rx="13"
+                                    ry="7"
+                                    fill="#EF9B83"
+                                    opacity=".35"
+                                />
+
+                                <!-- FRONT PAWS -->
+
+                                <path
+                                    d="M143 290C130 309 132 343 145 353C157 362 178 356 182 339L185 292"
+                                    fill="#F6D29C"
+                                />
+
+                                <path
+                                    d="M215 292L218 339C222 356 243 362 255 353C268 343 270 309 257 290"
+                                    fill="#F6D29C"
+                                />
+
+                                <!-- PAW DETAILS -->
+
+                                <path
+                                    d="M158 344V351M169 344V352M231 344V352M242 344V351"
+                                    stroke="#D49A5A"
+                                    stroke-width="2.5"
+                                    stroke-linecap="round"
+                                />
+
+                                <!-- COLLAR -->
+
+                                <path
+                                    d="M153 248C181 263 219 263 247 248L252 264C222 284 178 284 148 264L153 248Z"
+                                    fill="#D97706"
+                                />
+
+                                <!-- COLLAR TAG -->
+
+                                <path
+                                    d="M200 266L213 279L200 298L187 279L200 266Z"
+                                    fill="#FBBF24"
+                                    stroke="#B45309"
+                                    stroke-width="2"
+                                />
+
+                                <circle
+                                    cx="200"
+                                    cy="280"
+                                    r="3"
+                                    fill="#92400E"
+                                />
+
+                            </svg>
+
+                            <!-- PUPPY CAPTION -->
+
+                            <div class="puppy-caption">
+                                <span>🐾</span>
+                                Your pet deserves the best care!
+                            </div>
+
+                        </div>
+
                     </div>
 
-                    <h1 class="welcome-title text-3xl md:text-4xl font-bold text-slate-800">
-                        Welcome to
-                    </h1>
-
-                    <h2 class="welcome-brand text-3xl md:text-4xl font-extrabold mt-2 leading-tight">
-                        <span class="text-slate-900">We Care</span>
-                        <span class="text-amber-600">Pet Care</span>
-                    </h2>
-
-                    <p class="welcome-description mt-4 sm:mt-5 text-sm md:text-base text-slate-600 leading-relaxed max-w-xl mx-auto px-1">
-                        Your AI-powered veterinary assistant is here to help with dog breed identification, pet health guidance, symptom checking, nutrition advice, and general pet care recommendations.
-                    </p>
-
-                    <div class="chat-feature-grid grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 sm:mt-8 md:mt-10">
-
-                        <button
-                            type="button"
-                            onclick="fillPrompt('My dog is not eating. What should I do?')"
-                            class="feature-card bg-white rounded-2xl border border-amber-100 p-4 sm:p-5 hover:border-amber-300 hover:shadow-md transition"
-                        >
-                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-100 flex items-center justify-center mb-3">
-                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 3v5a4 4 0 008 0V3M10 14v2a4 4 0 104 4"/>
-                                </svg>
-                            </div>
-                            <h3 class="font-semibold text-sm sm:text-base text-slate-800">Health Advice</h3>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-                                Ask about symptoms and receive AI guidance.
-                            </p>
-                        </button>
-
-                        <button
-                            type="button"
-                            onclick="openCamera()"
-                            class="feature-card bg-white rounded-2xl border border-amber-100 p-4 sm:p-5 hover:border-amber-300 hover:shadow-md transition"
-                        >
-                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-100 flex items-center justify-center mb-3">
-                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l2-3h6l2 3h3v11H4z"/>
-                                    <circle cx="12" cy="13" r="3"/>
-                                </svg>
-                            </div>
-                            <h3 class="font-semibold text-sm sm:text-base text-slate-800">Live Camera</h3>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-                                Take a live photo of your pet for AI analysis.
-                            </p>
-                        </button>
-
-                        <button
-                            type="button"
-                            onclick="fillPrompt('What food is best for my puppy?')"
-                            class="feature-card bg-white rounded-2xl border border-amber-100 p-4 sm:p-5 hover:border-amber-300 hover:shadow-md transition"
-                        >
-                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-100 flex items-center justify-center mb-3">
-                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16a8 8 0 01-16 0z"/>
-                                </svg>
-                            </div>
-                            <h3 class="font-semibold text-sm sm:text-base text-slate-800">Nutrition Tips</h3>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-                                Get guidance about your pet's nutrition.
-                            </p>
-                        </button>
-
-                        <button
-                            type="button"
-                            onclick="fillPrompt('How can I identify my dog breed?')"
-                            class="feature-card bg-white rounded-2xl border border-amber-100 p-4 sm:p-5 hover:border-amber-300 hover:shadow-md transition"
-                        >
-                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-100 flex items-center justify-center mb-3">
-                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="9"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 2"/>
-                                </svg>
-                            </div>
-                            <h3 class="font-semibold text-sm sm:text-base text-slate-800">Pet Information</h3>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-                                Learn more about your pet.
-                            </p>
-                        </button>
-
-                    </div>
                 </div>
 
             {% endif %}
 
         </div>
 
-        <!-- IMAGE PREVIEW -->
+        <!-- =====================================================
+             IMAGE PREVIEW
+        ====================================================== -->
 
         <div
             id="image-preview-container"
             class="hidden items-center gap-3 p-3 mb-3 bg-white border border-amber-200 rounded-xl shadow-sm"
         >
+
             <img
                 id="image-preview"
                 class="chat-preview-image w-14 h-14 rounded-lg border border-slate-200"
@@ -561,12 +1462,18 @@
             >
 
             <div class="min-w-0">
-                <p class="text-xs font-semibold text-slate-800 truncate" id="file-name-text">
+
+                <p
+                    class="text-xs font-semibold text-slate-800 truncate"
+                    id="file-name-text"
+                >
                     Selected photo
                 </p>
+
                 <p class="chat-preview-description text-[10px] text-slate-400">
                     Ready to send for analysis
                 </p>
+
             </div>
 
             <button
@@ -576,19 +1483,33 @@
                 aria-label="Remove selected image"
                 title="Remove image"
             >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                    />
                 </svg>
             </button>
+
         </div>
 
-        <!-- CHAT FORM -->
+        <!-- =====================================================
+             CHAT INPUT FORM
+        ====================================================== -->
 
         <div class="chat-input-panel bg-white border border-amber-100 rounded-2xl p-3 shadow-sm">
 
             <form
                 id="chat-form"
                 class="chat-form flex items-end gap-2"
+
                 {% if is_new_chat %}
                     data-send-url="{% url 'send_new_message' %}"
                     data-chat-type="new"
@@ -597,6 +1518,7 @@
                     data-chat-type="existing"
                     data-session-id="{{ session.id }}"
                 {% endif %}
+
                 onsubmit="handleSend(event)"
                 enctype="multipart/form-data"
             >
@@ -612,6 +1534,8 @@
                     onchange="previewFile()"
                 >
 
+                <!-- ATTACH IMAGE -->
+
                 <button
                     type="button"
                     onclick="document.getElementById('image-file-input').click()"
@@ -619,10 +1543,24 @@
                     title="Attach photo"
                     aria-label="Attach photo"
                 >
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.82-2.83l8.49-8.48"/>
+
+                    <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.82-2.83l8.49-8.48"
+                        />
                     </svg>
+
                 </button>
+
+                <!-- OPEN CAMERA -->
 
                 <button
                     type="button"
@@ -631,13 +1569,28 @@
                     title="Open live camera"
                     aria-label="Open live camera"
                 >
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l2-3h6l2 3h3v11H4z"/>
+
+                    <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M4 8h3l2-3h6l2 3h3v11H4z"
+                        />
                         <circle cx="12" cy="13" r="3"/>
                     </svg>
+
                 </button>
 
+                <!-- MESSAGE INPUT -->
+
                 <div class="flex-1 min-w-0">
+
                     <textarea
                         id="chat-input"
                         name="message"
@@ -647,7 +1600,10 @@
                         aria-label="Type your message"
                         oninput="adjustHeight(this)"
                     ></textarea>
+
                 </div>
+
+                <!-- SEND BUTTON -->
 
                 <button
                     type="submit"
@@ -656,84 +1612,158 @@
                     aria-label="Send message"
                     title="Send message"
                 >
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7"/>
+
+                    <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7"
+                        />
                     </svg>
+
                 </button>
 
             </form>
+
         </div>
+
+        <!-- DISCLAIMER -->
 
         <p class="chat-disclaimer text-center text-[10px] sm:text-xs text-slate-400 pb-3 px-2">
             AI guidance is for informational purposes and does not replace a consultation with a licensed veterinarian.
         </p>
 
     </div>
+
 </div>
 
-<!-- CAMERA MODAL -->
-<div id="camera-modal" class="hidden fixed inset-0 z-50 bg-black/80 items-center justify-center p-4">
+<!-- =========================================================
+     CAMERA MODAL
+========================================================= -->
+
+<div
+    id="camera-modal"
+    class="hidden fixed inset-0 z-50 bg-black/80 items-center justify-center p-4"
+>
+
     <div class="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+
         <div class="flex items-center justify-between p-4 border-b border-slate-100">
-            <h3 class="font-semibold text-slate-800">Take a photo of your pet</h3>
-            <button type="button" onclick="closeCamera()" class="text-slate-500 hover:text-red-500" aria-label="Close camera">
+
+            <h3 class="font-semibold text-slate-800">
+                Take a photo of your pet
+            </h3>
+
+            <button
+                type="button"
+                onclick="closeCamera()"
+                class="text-slate-500 hover:text-red-500"
+                aria-label="Close camera"
+            >
                 ✕
             </button>
+
         </div>
 
         <div class="bg-black aspect-video flex items-center justify-center">
-            <video id="camera-video" autoplay playsinline class="w-full h-full object-contain"></video>
+
+            <video
+                id="camera-video"
+                autoplay
+                playsinline
+                class="w-full h-full object-contain"
+            ></video>
+
             <canvas id="camera-canvas" class="hidden"></canvas>
+
         </div>
 
         <div class="p-4 flex justify-center gap-3">
-            <button type="button" onclick="capturePhoto()" class="px-5 py-3 rounded-xl bg-amber-600 text-white font-semibold hover:bg-amber-700">
+
+            <button
+                type="button"
+                onclick="capturePhoto()"
+                class="px-5 py-3 rounded-xl bg-amber-600 text-white font-semibold hover:bg-amber-700"
+            >
                 Capture Photo
             </button>
-            <button type="button" onclick="closeCamera()" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200">
+
+            <button
+                type="button"
+                onclick="closeCamera()"
+                class="px-5 py-3 rounded-xl bg-slate-100 text-slate-700 font-semibold hover:bg-slate-200"
+            >
                 Cancel
             </button>
+
         </div>
+
     </div>
+
 </div>
 
 <script>
+
+/* =========================================================
+   1. GLOBAL VARIABLES
+========================================================= */
+
 let chatIsSending = false;
 let cameraStream = null;
 
-/*
-|--------------------------------------------------------------------------
-| LOCAL CHAT STORAGE
-|--------------------------------------------------------------------------
-| Messages and compressed images are stored in this browser only.
-| The key is separated by chat session.
-*/
+
+/* =========================================================
+   2. LOCAL CHAT STORAGE
+========================================================= */
 
 function getChatStorageKey() {
+
     const form = document.getElementById("chat-form");
+
     const sessionUrl = form?.dataset.sendUrl || "default";
 
-    return "wecare_pet_chat_" + sessionUrl.replace(/[^a-zA-Z0-9_-]/g, "_");
+    return "wecare_pet_chat_" +
+        sessionUrl.replace(/[^a-zA-Z0-9_-]/g, "_");
 }
 
+
 function getLocalMessages() {
+
     try {
+
         const saved = localStorage.getItem(getChatStorageKey());
+
         return saved ? JSON.parse(saved) : [];
+
     } catch (error) {
+
         console.error("Unable to load local chat:", error);
+
         return [];
+
     }
 }
 
+
 function saveLocalMessages(messages) {
+
     try {
+
         localStorage.setItem(
             getChatStorageKey(),
             JSON.stringify(messages)
         );
+
         return true;
+
     } catch (error) {
+
         console.error("Unable to save local chat:", error);
 
         alert(
@@ -741,70 +1771,76 @@ function saveLocalMessages(messages) {
         );
 
         return false;
+
     }
+
 }
 
-// =====================================================
-// SAVE ONE MESSAGE TO LOCAL STORAGE
-// =====================================================
+
+/* =========================================================
+   3. SAVE ONE MESSAGE TO LOCAL STORAGE
+========================================================= */
+
 function saveLocalMessage(messageData) {
 
-    // Get the message text and remove unnecessary spaces.
     const message = (messageData.message || "").trim();
 
-    // Get the uploaded image, if available.
     const image = messageData.image || null;
 
-    // Do not save an empty message without an image.
     if (!message && !image) {
-        console.log("Empty message ignored.");
         return false;
     }
 
-    // Get existing messages.
     const messages = getLocalMessages();
 
-    // Create a new message object.
     const newMessage = {
+
         id: Date.now() + "_" + Math.random().toString(36).slice(2),
+
         role: messageData.role,
+
         message: message,
+
         image: image,
+
         timestamp: new Date().toISOString()
+
     };
 
-    // Add the new message.
     messages.push(newMessage);
 
-    // Save messages to local storage.
     return saveLocalMessages(messages);
+
 }
-/*
-|--------------------------------------------------------------------------
-| CSRF
-|--------------------------------------------------------------------------
-*/
+
+
+/* =========================================================
+   4. CSRF TOKEN
+========================================================= */
 
 function getCsrfToken() {
+
     const tokenInput = document.querySelector(
         '#chat-form input[name="csrfmiddlewaretoken"]'
     );
 
     return tokenInput ? tokenInput.value : "";
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| TEXTAREA RESIZE
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   5. TEXTAREA RESIZE
+========================================================= */
 
 function adjustHeight(textarea) {
+
     if (!textarea) return;
 
     textarea.style.height = "auto";
 
     const styles = window.getComputedStyle(textarea);
+
     const maxHeight = parseFloat(styles.maxHeight) || 144;
 
     textarea.style.height =
@@ -812,48 +1848,57 @@ function adjustHeight(textarea) {
 
     textarea.style.overflowY =
         textarea.scrollHeight > maxHeight ? "auto" : "hidden";
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| IMAGE COMPRESSION
-|--------------------------------------------------------------------------
-| Compress images before putting them in localStorage.
-| This helps reduce browser storage usage.
-*/
+
+/* =========================================================
+   6. IMAGE COMPRESSION
+========================================================= */
 
 async function compressImage(file) {
+
     if (!file) return null;
 
     if (!file.type.startsWith("image/")) {
+
         throw new Error("Please select a valid image.");
+
     }
 
     if (file.size > 10 * 1024 * 1024) {
+
         throw new Error("Image must be smaller than 10 MB.");
+
     }
 
     try {
+
         const imageBitmap = await createImageBitmap(file);
 
         const maxDimension = 1280;
 
         let width = imageBitmap.width;
+
         let height = imageBitmap.height;
 
         if (width > maxDimension || height > maxDimension) {
+
             const ratio = Math.min(
                 maxDimension / width,
                 maxDimension / height
             );
 
             width = Math.round(width * ratio);
+
             height = Math.round(height * ratio);
+
         }
 
         const canvas = document.createElement("canvas");
 
         canvas.width = width;
+
         canvas.height = height;
 
         const context = canvas.getContext("2d");
@@ -869,108 +1914,299 @@ async function compressImage(file) {
         imageBitmap.close();
 
         const blob = await new Promise(resolve => {
+
             canvas.toBlob(
                 resolve,
                 "image/jpeg",
                 0.75
             );
+
         });
 
         if (!blob) {
+
             throw new Error("Unable to process the image.");
+
         }
 
         return await new Promise((resolve, reject) => {
+
             const reader = new FileReader();
 
             reader.onload = () => resolve({
+
                 name: file.name,
+
                 type: "image/jpeg",
+
                 data: reader.result
+
             });
 
             reader.onerror = () => {
+
                 reject(new Error("Unable to read the image."));
+
             };
 
             reader.readAsDataURL(blob);
+
         });
 
     } catch (error) {
+
         console.error("Image compression error:", error);
+
         throw new Error(
             error.message || "Unable to process the selected image."
         );
+
     }
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| WELCOME MESSAGE
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   7. WELCOME MESSAGE FALLBACK
+========================================================= */
 
 function showWelcomeMessage() {
+
     const container = document.getElementById("chat-messages");
 
     if (!container) return;
 
-    if (document.getElementById("welcome-message")) {
+    if (
+        document.getElementById("welcome-message") ||
+        document.getElementById("local-welcome-message")
+    ) {
         return;
     }
 
-    /*
-     * Your original welcome markup is already included in the template.
-     * This fallback is used when Django rendered old database messages
-     * but there is no local chat history.
-     */
     const welcome = document.createElement("div");
 
     welcome.id = "local-welcome-message";
-    welcome.className =
-        "welcome-section py-8 md:py-12 text-center max-w-2xl mx-auto";
+
+    welcome.className = "welcome-section";
+
+    /*
+     * Use the same puppy welcome layout when the user clears
+     * a conversation.
+     */
 
     welcome.innerHTML = `
-        <div class="welcome-icon w-20 h-20 mx-auto rounded-3xl bg-amber-50 border border-amber-200 flex items-center justify-center shadow-sm mb-6">
-            <svg viewBox="0 0 64 64" class="w-12 h-12 text-amber-600" fill="currentColor">
-                <path d="M32 23c-6 0-11 5-11 11 0 8 6 12 11 12s11-4 11-12c0-6-5-11-11-11z"/>
-                <circle cx="18" cy="22" r="5"/>
-                <circle cx="28" cy="14" r="5"/>
-                <circle cx="36" cy="14" r="5"/>
-                <circle cx="46" cy="22" r="5"/>
-            </svg>
+
+        <div class="welcome-layout">
+
+            <div class="welcome-content">
+
+                <div class="welcome-label">
+                    <span class="welcome-label-dot"></span>
+                    YOUR AI PET CARE COMPANION
+                </div>
+
+                <h1 class="welcome-title">
+                    Welcome to
+                </h1>
+
+                <h2 class="welcome-brand">
+                    <span class="text-slate-900">We Care</span>
+                    <span class="text-amber-600">Pet Care</span>
+                </h2>
+
+                <p class="welcome-description">
+                    Your furry friend's health and happiness matter.
+                    Ask questions, identify dog breeds, explore nutrition
+                    tips, and get helpful pet care guidance with your
+                    AI-powered assistant.
+                </p>
+
+                <div class="chat-feature-grid">
+
+                    <button
+                        type="button"
+                        onclick="fillPrompt('My dog is not eating. What should I do?')"
+                        class="feature-card"
+                    >
+                        <div class="feature-icon bg-amber-100 text-amber-600">
+                            🐾
+                        </div>
+                        <h3 class="feature-title">Health Advice</h3>
+                        <p class="feature-description">
+                            Ask about symptoms and receive AI guidance.
+                        </p>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openCamera()"
+                        class="feature-card"
+                    >
+                        <div class="feature-icon bg-orange-100 text-orange-600">
+                            📷
+                        </div>
+                        <h3 class="feature-title">Live Camera</h3>
+                        <p class="feature-description">
+                            Take a photo of your pet for AI analysis.
+                        </p>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="fillPrompt('What food is best for my puppy?')"
+                        class="feature-card"
+                    >
+                        <div class="feature-icon bg-yellow-100 text-yellow-600">
+                            🥣
+                        </div>
+                        <h3 class="feature-title">Nutrition Tips</h3>
+                        <p class="feature-description">
+                            Discover helpful pet nutrition advice.
+                        </p>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="fillPrompt('How can I identify my dog breed?')"
+                        class="feature-card"
+                    >
+                        <div class="feature-icon bg-rose-100 text-rose-600">
+                            🐕
+                        </div>
+                        <h3 class="feature-title">Breed Identification</h3>
+                        <p class="feature-description">
+                            Learn more about your dog's breed.
+                        </p>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="welcome-puppy-panel">
+
+                <svg
+                    class="puppy-illustration"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 400 420"
+                    fill="none"
+                    role="img"
+                    aria-label="Cute cartoon golden puppy"
+                >
+
+                    <defs>
+
+                        <linearGradient id="puppyBodyFallback" x1="100" y1="80" x2="300" y2="370">
+                            <stop stop-color="#FCD99B"/>
+                            <stop offset="1" stop-color="#D99545"/>
+                        </linearGradient>
+
+                        <linearGradient id="puppyFaceFallback" x1="130" y1="80" x2="270" y2="260">
+                            <stop stop-color="#FFE6B8"/>
+                            <stop offset="1" stop-color="#F2BD76"/>
+                        </linearGradient>
+
+                    </defs>
+
+                    <ellipse cx="200" cy="378" rx="112" ry="15" fill="#B77935" opacity=".15"/>
+
+                    <path
+                        d="M276 286C321 275 328 307 306 328C295 339 281 335 278 325"
+                        stroke="#C88742"
+                        stroke-width="22"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        d="M117 255C119 213 151 190 200 190C249 190 281 217 286 271L290 330C291 356 272 367 247 367H148C123 367 108 352 111 329L117 255Z"
+                        fill="url(#puppyBodyFallback)"
+                    />
+
+                    <path
+                        d="M146 275C151 250 171 240 200 240C229 240 249 251 254 277L260 338C260 351 248 357 231 357H170C153 357 140 350 141 336L146 275Z"
+                        fill="#FFE6BD"
+                    />
+
+                    <path
+                        d="M123 100C88 80 66 117 77 177C84 215 110 239 137 222C158 207 148 134 123 100Z"
+                        fill="#A96B35"
+                    />
+
+                    <path
+                        d="M277 100C312 80 334 117 323 177C316 215 290 239 263 222C242 207 252 134 277 100Z"
+                        fill="#A96B35"
+                    />
+
+                    <path
+                        d="M105 153C105 86 144 52 200 52C256 52 295 86 295 153C295 222 256 259 200 259C144 259 105 222 105 153Z"
+                        fill="url(#puppyFaceFallback)"
+                    />
+
+                    <ellipse cx="159" cy="155" rx="10" ry="13" fill="#49301F"/>
+                    <ellipse cx="241" cy="155" rx="10" ry="13" fill="#49301F"/>
+
+                    <circle cx="162" cy="150" r="4" fill="white"/>
+                    <circle cx="244" cy="150" r="4" fill="white"/>
+
+                    <ellipse cx="200" cy="194" rx="52" ry="39" fill="#FFF0D9"/>
+
+                    <path
+                        d="M184 177C184 167 216 167 216 177C216 188 205 196 200 196C195 196 184 188 184 177Z"
+                        fill="#49301F"
+                    />
+
+                    <path
+                        d="M200 195V208M200 208C189 222 178 215 174 209M200 208C211 222 222 215 226 209"
+                        stroke="#70442E"
+                        stroke-width="3.5"
+                        stroke-linecap="round"
+                    />
+
+                    <path d="M190 216C190 236 210 236 210 216" fill="#F47B75"/>
+
+                    <path
+                        d="M153 248C181 263 219 263 247 248L252 264C222 284 178 284 148 264L153 248Z"
+                        fill="#D97706"
+                    />
+
+                    <path
+                        d="M200 266L213 279L200 298L187 279L200 266Z"
+                        fill="#FBBF24"
+                        stroke="#B45309"
+                        stroke-width="2"
+                    />
+
+                    <path
+                        d="M143 290C130 309 132 343 145 353C157 362 178 356 182 339L185 292"
+                        fill="#F6D29C"
+                    />
+
+                    <path
+                        d="M215 292L218 339C222 356 243 362 255 353C268 343 270 309 257 290"
+                        fill="#F6D29C"
+                    />
+
+                </svg>
+
+                <div class="puppy-caption">
+                    <span>🐾</span>
+                    Your pet deserves the best care!
+                </div>
+
+            </div>
+
         </div>
 
-        <h1 class="text-3xl font-bold text-slate-800">
-            Welcome to
-        </h1>
-
-        <h2 class="text-3xl font-extrabold mt-2">
-            <span class="text-slate-900">We Care</span>
-            <span class="text-amber-600">Pet Care</span>
-        </h2>
-
-        <p class="mt-4 text-sm text-slate-600 leading-relaxed">
-            Your AI-powered veterinary assistant is ready to help with
-            pet health guidance, symptoms, nutrition, and general pet care.
-        </p>
     `;
 
     container.appendChild(welcome);
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| RENDER MESSAGE
-|--------------------------------------------------------------------------
-*/
 
-
-/*
-|--------------------------------------------------------------------------
-| DOG BREED ANALYSIS
-|--------------------------------------------------------------------------
-*/
+/* =========================================================
+   8. BREED ANALYSIS
+========================================================= */
 
 const breedColors = [
     "#d97706",
@@ -980,30 +2216,9 @@ const breedColors = [
     "#16a34a"
 ];
 
-/*
-Expected structure:
-
-{
-    "breeds": [
-        {
-            "name": "Golden Retriever",
-            "percentage": 75
-        },
-        {
-            "name": "Labrador Retriever",
-            "percentage": 20
-        },
-        {
-            "name": "Other",
-            "percentage": 5
-        }
-    ]
-}
-*/
-
-
 
 function validateBreedData(data) {
+
     if (!data) return null;
 
     const sourceBreeds = Array.isArray(data.breeds)
@@ -1014,15 +2229,23 @@ function validateBreedData(data) {
 
     const breeds = sourceBreeds
         .map(item => ({
-            name: String(item.name || item.breed || "").trim(),
+
+            name: String(
+                item.name || item.breed || ""
+            ).trim(),
+
             percentage: Number(item.percentage),
+
             evidence: item.evidence || ""
+
         }))
         .filter(item =>
+
             item.name &&
             Number.isFinite(item.percentage) &&
             item.percentage >= 0 &&
             item.percentage <= 100
+
         );
 
     if (!breeds.length) return null;
@@ -1032,60 +2255,79 @@ function validateBreedData(data) {
         0
     );
 
-    if (total !== 100) {
-        console.warn("Breed percentages must total 100:", total);
+    if (Math.abs(total - 100) > 0.01) {
+
+        console.warn(
+            "Breed percentages must total 100:",
+            total
+        );
+
         return null;
+
     }
 
     return breeds;
+
 }
 
 
-
-/*
-Detect structured breed data embedded in the AI response.
-*/
+/* =========================================================
+   9. EXTRACT BREED DATA FROM AI RESPONSE
+========================================================= */
 
 function extractBreedData(message) {
+
     if (typeof message !== "string") {
+
         return {
             text: "",
             breeds: null
         };
+
     }
 
     const startMarker = "[[BREED_RESULT]]";
+
     const endMarker = "[[/BREED_RESULT]]";
 
     const start = message.indexOf(startMarker);
+
     const end = message.indexOf(endMarker);
 
     if (start === -1 || end === -1 || end <= start) {
+
         return {
             text: message,
             breeds: null
         };
+
     }
 
     try {
+
         const jsonText = message.slice(
             start + startMarker.length,
             end
         ).trim();
 
         const parsed = JSON.parse(jsonText);
+
         const breeds = validateBreedData(parsed);
 
         if (!breeds) {
+
             return {
                 text: message,
                 breeds: null
             };
+
         }
 
         const cleanText = (
+
             message.slice(0, start) +
             message.slice(end + endMarker.length)
+
         ).trim();
 
         return {
@@ -1094,20 +2336,28 @@ function extractBreedData(message) {
         };
 
     } catch (error) {
-        console.error("Breed data parsing error:", error);
+
+        console.error(
+            "Breed data parsing error:",
+            error
+        );
 
         return {
             text: message,
             breeds: null
         };
+
     }
+
 }
 
-/*
-Create the visual percentage bars.
-*/
+
+/* =========================================================
+   10. CREATE BREED ANALYSIS DISPLAY
+========================================================= */
 
 function createBreedAnalysis(breeds) {
+
     const validatedBreeds = validateBreedData({
         breeds: breeds
     });
@@ -1121,11 +2371,13 @@ function createBreedAnalysis(breeds) {
     const heading = document.createElement("h4");
 
     heading.className = "breed-analysis-title";
+
     heading.textContent = "🐕 Dog Breed Identification";
 
     container.appendChild(heading);
 
     validatedBreeds.forEach((breed, index) => {
+
         const item = document.createElement("div");
 
         item.className = "breed-item";
@@ -1137,15 +2389,18 @@ function createBreedAnalysis(breeds) {
         const name = document.createElement("span");
 
         name.className = "breed-name";
+
         name.textContent = breed.name;
 
         const percentage = document.createElement("span");
 
         percentage.className = "breed-percentage";
+
         percentage.textContent =
             breed.percentage.toFixed(1).replace(/\.0$/, "") + "%";
 
         header.appendChild(name);
+
         header.appendChild(percentage);
 
         const track = document.createElement("div");
@@ -1162,14 +2417,17 @@ function createBreedAnalysis(breeds) {
         track.appendChild(fill);
 
         item.appendChild(header);
+
         item.appendChild(track);
 
         container.appendChild(item);
 
-        // Animate the progress bar after rendering.
         requestAnimationFrame(() => {
+
             fill.style.width = breed.percentage + "%";
+
         });
+
     });
 
     const disclaimer = document.createElement("p");
@@ -1182,7 +2440,13 @@ function createBreedAnalysis(breeds) {
     container.appendChild(disclaimer);
 
     return container;
+
 }
+
+
+/* =========================================================
+   11. APPEND CHAT MESSAGE
+========================================================= */
 
 function appendMessage(
     role,
@@ -1190,14 +2454,19 @@ function appendMessage(
     image = null,
     breedData = null
 ) {
+
     const container = document.getElementById("chat-messages");
 
     if (!container) return null;
 
     const welcome = document.getElementById("welcome-message");
-    const localWelcome = document.getElementById("local-welcome-message");
+
+    const localWelcome = document.getElementById(
+        "local-welcome-message"
+    );
 
     if (welcome) welcome.remove();
+
     if (localWelcome) localWelcome.remove();
 
     const row = document.createElement("div");
@@ -1207,12 +2476,14 @@ function appendMessage(
         : "flex items-start gap-2 sm:gap-3 min-w-0";
 
     if (role === "assistant") {
+
         const avatar = document.createElement("div");
 
         avatar.className =
             "w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center shrink-0";
 
         avatar.innerHTML = `
+
             <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -1225,22 +2496,30 @@ function appendMessage(
                 <circle cx="14" cy="7" r="1.5"/>
                 <circle cx="17.5" cy="10" r="1.5"/>
             </svg>
+
         `;
 
         row.appendChild(avatar);
+
     }
 
     const bubble = document.createElement("div");
 
     bubble.className = role === "user"
+
         ? "chat-bubble bg-amber-600 text-white px-4 py-3 rounded-2xl shadow-sm"
+
         : "chat-bubble bg-white border border-amber-100 rounded-2xl px-4 py-3 shadow-sm";
 
-    // Display image.
+
+    /* DISPLAY IMAGE */
+
     if (image && image.data) {
+
         const imageElement = document.createElement("img");
 
         imageElement.src = image.data;
+
         imageElement.alt = image.name || "Pet photo";
 
         imageElement.className =
@@ -1249,73 +2528,104 @@ function appendMessage(
         imageElement.loading = "lazy";
 
         bubble.appendChild(imageElement);
+
     }
 
-    // Automatically extract breed results from AI response.
+
+    /* EXTRACT BREED DATA */
+
     let parsedMessage = {
+
         text: message || "",
+
         breeds: null
+
     };
 
     if (role === "assistant") {
+
         parsedMessage = extractBreedData(message || "");
+
     }
 
-    // Display normal text.
+
+    /* DISPLAY TEXT */
+
     if (parsedMessage.text) {
+
         const textElement = document.createElement("div");
 
         textElement.className = role === "user"
+
             ? "message-text text-sm"
+
             : "message-text text-sm text-slate-700";
 
         textElement.textContent = parsedMessage.text;
 
         bubble.appendChild(textElement);
+
     }
 
-    // Display image filename.
+
+    /* DISPLAY IMAGE FILENAME */
+
     if (image && image.name && role === "user") {
+
         const filename = document.createElement("p");
 
         filename.className = "text-xs mt-2 opacity-80";
+
         filename.textContent = "📷 " + image.name;
 
         bubble.appendChild(filename);
+
     }
 
-    // Display breed percentage visualization.
+
+    /* DISPLAY BREED ANALYSIS */
+
     if (role === "assistant") {
+
         const breeds = validateBreedData(
+
             breedData || {
                 breeds: parsedMessage.breeds || []
             }
+
         );
 
         if (breeds) {
+
             const breedElement = createBreedAnalysis(breeds);
 
             if (breedElement) {
+
                 bubble.appendChild(breedElement);
+
             }
+
         }
+
     }
 
     row.appendChild(bubble);
+
     container.appendChild(row);
 
     scrollChatToBottom();
 
     return row;
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| THINKING INDICATOR
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   12. THINKING INDICATOR
+========================================================= */
 
 function appendThinkingIndicator() {
+
     const row = appendMessage("assistant", "");
 
     if (!row) return null;
@@ -1323,49 +2633,54 @@ function appendThinkingIndicator() {
     const bubble = row.querySelector(".chat-bubble");
 
     bubble.innerHTML = `
+
         <div class="flex items-center gap-2 text-sm text-slate-500">
+
             <span class="flex items-center gap-1">
+
                 <span class="w-1.5 h-1.5 bg-amber-600 rounded-full animate-bounce"></span>
+
                 <span class="w-1.5 h-1.5 bg-amber-600 rounded-full animate-bounce" style="animation-delay:0.15s"></span>
+
                 <span class="w-1.5 h-1.5 bg-amber-600 rounded-full animate-bounce" style="animation-delay:0.3s"></span>
+
             </span>
+
             <span>Thinking...</span>
+
         </div>
+
     `;
 
     return row;
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| RESTORE LOCAL CHAT
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   13. RESTORE LOCAL CHAT
+========================================================= */
 
 function restoreLocalChat() {
+
     const container = document.getElementById("chat-messages");
 
     if (!container) return;
 
     const savedMessages = getLocalMessages();
 
-    /*
-     * If there is no local history, leave the original welcome screen
-     * in place when available.
-     */
     if (!savedMessages.length) {
+
         const oldMessages = container.querySelectorAll(
             ":scope > .flex.justify-end, :scope > .flex.items-start"
         );
 
-        /*
-         * Import previously rendered Django messages once as a starting
-         * point for local history. New messages are stored locally.
-         */
         if (oldMessages.length) {
+
             const imported = [];
 
             oldMessages.forEach(row => {
+
                 const textElement = row.querySelector(".message-text");
 
                 if (!textElement) return;
@@ -1375,57 +2690,70 @@ function restoreLocalChat() {
                     : "assistant";
 
                 imported.push({
+
                     id: Date.now() + "_" + Math.random().toString(36).slice(2),
+
                     role: role,
+
                     message: textElement.textContent || "",
+
                     image: null,
+
                     timestamp: new Date().toISOString()
+
                 });
+
             });
 
             if (imported.length) {
+
                 saveLocalMessages(imported);
+
                 restoreLocalChat();
+
                 return;
+
             }
+
         }
 
         return;
+
     }
 
-    /*
-     * Remove server-rendered conversation messages to avoid duplicates.
-     * The locally saved conversation becomes the displayed history.
-     */
     container.innerHTML = "";
 
     savedMessages.forEach(item => {
+
         appendMessage(
             item.role,
             item.message,
             item.image || null
         );
+
     });
 
     scrollChatToBottom();
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| SEND MESSAGE
-|--------------------------------------------------------------------------
-*/
 
-
+/* =========================================================
+   14. SEND MESSAGE
+========================================================= */
 
 async function handleSend(event) {
+
     event.preventDefault();
 
     if (chatIsSending) return;
 
     const form = document.getElementById("chat-form");
+
     const input = document.getElementById("chat-input");
+
     const sendButton = document.getElementById("send-button");
+
     const fileInput = document.getElementById("image-file-input");
 
     if (!form || !input || !sendButton) return;
@@ -1437,43 +2765,48 @@ async function handleSend(event) {
             ? fileInput.files[0]
             : null;
 
-    // Do not send an empty message.
     if (!message && !selectedFile) {
+
         input.focus();
+
         return;
+
     }
 
-    // Get the current Django endpoint.
     const sendUrl = form.dataset.sendUrl;
 
     if (!sendUrl) {
+
         alert("Chat endpoint is not configured.");
+
         return;
+
     }
 
-    /*
-    |--------------------------------------------------------------------------
-    | 1. GET PREVIOUS CONVERSATION
-    |--------------------------------------------------------------------------
-    |
-    | Get the conversation before saving the current message.
-    | This prevents sending the current message twice.
-    |
-    */
+
+    /* GET PREVIOUS CONVERSATION */
 
     const previousMessages = getLocalMessages();
 
     const conversationHistory = previousMessages
+
         .filter(item =>
+
             item &&
             (item.role === "user" || item.role === "assistant") &&
             typeof item.message === "string" &&
             item.message.trim() !== ""
+
         )
+
         .slice(-19)
+
         .map(item => ({
+
             role: item.role,
+
             content: item.message.trim()
+
         }));
 
     console.log(
@@ -1481,15 +2814,11 @@ async function handleSend(event) {
         conversationHistory
     );
 
-    /*
-    |--------------------------------------------------------------------------
-    | 2. BUILD FORMDATA
-    |--------------------------------------------------------------------------
-    */
+
+    /* BUILD FORMDATA */
 
     const formData = new FormData(form);
 
-    // Send previous conversation messages to Django.
     formData.set(
         "conversation_history",
         JSON.stringify(conversationHistory)
@@ -1500,11 +2829,8 @@ async function handleSend(event) {
         formData.get("conversation_history")
     );
 
-    /*
-    |--------------------------------------------------------------------------
-    | 3. START SENDING
-    |--------------------------------------------------------------------------
-    */
+
+    /* START SENDING */
 
     chatIsSending = true;
 
@@ -1521,43 +2847,36 @@ async function handleSend(event) {
 
     try {
 
-        /*
-        |--------------------------------------------------------------------------
-        | 4. COMPRESS IMAGE
-        |--------------------------------------------------------------------------
-        */
+        /* COMPRESS IMAGE */
 
         if (selectedFile) {
+
             localImage = await compressImage(selectedFile);
+
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | 5. SAVE USER MESSAGE LOCALLY
-        |--------------------------------------------------------------------------
-        */
+
+        /* SAVE USER MESSAGE LOCALLY */
 
         saveLocalMessage({
+
             role: "user",
+
             message: message,
+
             image: localImage
+
         });
 
-        /*
-        |--------------------------------------------------------------------------
-        | 6. CLEAR MESSAGE INPUT
-        |--------------------------------------------------------------------------
-        */
+
+        /* CLEAR INPUT */
 
         input.value = "";
 
         adjustHeight(input);
 
-        /*
-        |--------------------------------------------------------------------------
-        | 7. DISPLAY USER MESSAGE
-        |--------------------------------------------------------------------------
-        */
+
+        /* DISPLAY USER MESSAGE */
 
         appendMessage(
             "user",
@@ -1567,113 +2886,83 @@ async function handleSend(event) {
 
         clearImage();
 
-        /*
-        |--------------------------------------------------------------------------
-        | 8. DISPLAY THINKING INDICATOR
-        |--------------------------------------------------------------------------
-        */
+
+        /* DISPLAY THINKING INDICATOR */
 
         const thinkingRow = appendThinkingIndicator();
 
         try {
 
-            /*
-            |--------------------------------------------------------------------------
-            | 9. SEND REQUEST TO DJANGO
-            |--------------------------------------------------------------------------
-            */
+            /* SEND REQUEST TO DJANGO */
 
             const response = await fetch(sendUrl, {
+
                 method: "POST",
+
                 body: formData,
+
                 headers: {
+
                     "X-CSRFToken": getCsrfToken(),
+
                     "X-Requested-With": "XMLHttpRequest"
+
                 },
+
                 credentials: "same-origin"
+
             });
 
-            /*
-            |--------------------------------------------------------------------------
-            | 10. VALIDATE RESPONSE
-            |--------------------------------------------------------------------------
-            */
+
+            /* VALIDATE RESPONSE */
 
             const contentType =
                 response.headers.get("content-type") || "";
 
             if (!contentType.includes("application/json")) {
+
                 throw new Error(
                     "The server did not return JSON. Check your Django view or login session."
                 );
+
             }
 
             const data = await response.json();
 
             if (!response.ok || !data.success) {
+
                 throw new Error(
                     data.error ||
                     data.message ||
                     "Unable to send your message."
                 );
+
             }
 
-            /*
-            |--------------------------------------------------------------------------
-            | 11. REMOVE THINKING INDICATOR
-            |--------------------------------------------------------------------------
-            */
+
+            /* REMOVE THINKING INDICATOR */
 
             if (thinkingRow) {
+
                 thinkingRow.remove();
+
             }
 
-            /*
-            |--------------------------------------------------------------------------
-            | 12. HANDLE NEWLY CREATED CHAT SESSION
-            |--------------------------------------------------------------------------
-            |
-            | When the user sends their first message in a New Chat,
-            | Django should return:
-            |
-            | data.session_id
-            | data.send_url
-            | data.session_url
-            |
-            | Update the form endpoint so future messages use the
-            | newly created session.
-            |
-            */
+
+            /* HANDLE NEWLY CREATED CHAT SESSION */
 
             if (
                 data.session_id &&
                 data.send_url
             ) {
 
-                // Get the old localStorage key before changing the URL.
                 const oldStorageKey = getChatStorageKey();
 
-                // Update the Django endpoint.
                 form.dataset.sendUrl = data.send_url;
 
-                // Mark this form as an existing chat.
                 form.dataset.chatType = "existing";
 
-                // Store the newly created session ID.
                 form.dataset.sessionId = data.session_id;
-
-                /*
-                |--------------------------------------------------------------------------
-                | 12.1 MIGRATE LOCALSTORAGE
-                |--------------------------------------------------------------------------
-                |
-                | The old storage key was based on the New Chat endpoint.
-                | The new key is based on the existing session endpoint.
-                |
-                | Copy the conversation to the new key so it remains
-                | available after reloading the page.
-                |
-                */
 
                 const newStorageKey = getChatStorageKey();
 
@@ -1694,8 +2983,11 @@ async function handleSend(event) {
                         );
 
                         const mergedMessages = [
+
                             ...existingNewMessages,
+
                             ...oldMessages
+
                         ];
 
                         localStorage.setItem(
@@ -1703,7 +2995,6 @@ async function handleSend(event) {
                             JSON.stringify(mergedMessages)
                         );
 
-                        // Remove the temporary New Chat storage.
                         localStorage.removeItem(oldStorageKey);
 
                         console.log(
@@ -1721,13 +3012,11 @@ async function handleSend(event) {
                         );
 
                     }
+
                 }
 
-                /*
-                |--------------------------------------------------------------------------
-                | 12.2 UPDATE BROWSER URL
-                |--------------------------------------------------------------------------
-                */
+
+                /* UPDATE BROWSER URL */
 
                 if (data.session_url) {
 
@@ -1746,11 +3035,8 @@ async function handleSend(event) {
 
             }
 
-            /*
-            |--------------------------------------------------------------------------
-            | 13. GET ASSISTANT RESPONSE
-            |--------------------------------------------------------------------------
-            */
+
+            /* GET ASSISTANT RESPONSE */
 
             const assistantMessage =
                 data.response || "No response was returned.";
@@ -1758,11 +3044,8 @@ async function handleSend(event) {
             const imageAnalysis =
                 data.image_analysis || null;
 
-            /*
-            |--------------------------------------------------------------------------
-            | 14. PROCESS BREED ANALYSIS
-            |--------------------------------------------------------------------------
-            */
+
+            /* PROCESS BREED ANALYSIS */
 
             const breedData = imageAnalysis
                 ? validateBreedData(imageAnalysis)
@@ -1778,28 +3061,21 @@ async function handleSend(event) {
                 breedData
             );
 
-            /*
-            |--------------------------------------------------------------------------
-            | 15. SAVE ASSISTANT RESPONSE LOCALLY
-            |--------------------------------------------------------------------------
-            |
-            | If a new session was created, this now saves using
-            | the updated session storage key.
-            |
-            */
+
+            /* SAVE ASSISTANT RESPONSE LOCALLY */
 
             saveLocalMessage({
+
                 role: "assistant",
+
                 message: assistantMessage,
-                image: null,
-                breedData: breedData
+
+                image: null
+
             });
 
-            /*
-            |--------------------------------------------------------------------------
-            | 16. DISPLAY ASSISTANT RESPONSE
-            |--------------------------------------------------------------------------
-            */
+
+            /* DISPLAY ASSISTANT RESPONSE */
 
             appendMessage(
                 "assistant",
@@ -1808,13 +3084,8 @@ async function handleSend(event) {
                 imageAnalysis
             );
 
-        } catch (error) {
 
-            /*
-            |--------------------------------------------------------------------------
-            | REQUEST ERROR
-            |--------------------------------------------------------------------------
-            */
+        } catch (error) {
 
             console.error(
                 "Chat request error:",
@@ -1822,7 +3093,9 @@ async function handleSend(event) {
             );
 
             if (thinkingRow) {
+
                 thinkingRow.remove();
+
             }
 
             const errorMessage =
@@ -1830,9 +3103,13 @@ async function handleSend(event) {
                 (error.message || "Please try again.");
 
             saveLocalMessage({
+
                 role: "assistant",
+
                 message: errorMessage,
+
                 image: null
+
             });
 
             appendMessage(
@@ -1843,12 +3120,6 @@ async function handleSend(event) {
         }
 
     } catch (error) {
-
-        /*
-        |--------------------------------------------------------------------------
-        | GENERAL PROCESSING ERROR
-        |--------------------------------------------------------------------------
-        */
 
         console.error(
             "Chat processing error:",
@@ -1861,12 +3132,6 @@ async function handleSend(event) {
         );
 
     } finally {
-
-        /*
-        |--------------------------------------------------------------------------
-        | 17. RESTORE SEND BUTTON
-        |--------------------------------------------------------------------------
-        */
 
         chatIsSending = false;
 
@@ -1884,53 +3149,66 @@ async function handleSend(event) {
         scrollChatToBottom();
 
     }
+
 }
 
 
-/*
-|--------------------------------------------------------------------------
-| ENTER KEY
-|--------------------------------------------------------------------------
-| Enter = Send
-| Shift + Enter = New line
-*/
+/* =========================================================
+   15. ENTER KEY
+========================================================= */
 
 function initializeEnterKey() {
+
     const input = document.getElementById("chat-input");
 
-    if (!input || input.dataset.enterHandlerAttached === "true") {
+    if (
+        !input ||
+        input.dataset.enterHandlerAttached === "true"
+    ) {
         return;
     }
 
     input.dataset.enterHandlerAttached = "true";
 
     input.addEventListener("keydown", function(event) {
+
         if (
             event.key === "Enter" &&
             !event.shiftKey &&
             !event.isComposing
         ) {
+
             event.preventDefault();
 
             if (chatIsSending) return;
 
             const form = document.getElementById("chat-form");
+
             const sendButton = document.getElementById("send-button");
 
-            if (form && sendButton && !sendButton.disabled) {
+            if (
+                form &&
+                sendButton &&
+                !sendButton.disabled
+            ) {
+
                 form.requestSubmit(sendButton);
+
             }
+
         }
+
     });
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| SUGGESTED PROMPTS
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   16. SUGGESTED PROMPTS
+========================================================= */
 
 function fillPrompt(prompt) {
+
     const input = document.getElementById("chat-input");
 
     if (!input) return;
@@ -1938,19 +3216,26 @@ function fillPrompt(prompt) {
     input.value = prompt;
 
     adjustHeight(input);
+
     input.focus();
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| IMAGE PREVIEW
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   17. IMAGE PREVIEW
+========================================================= */
 
 function previewFile() {
+
     const fileInput = document.getElementById("image-file-input");
-    const previewContainer = document.getElementById("image-preview-container");
+
+    const previewContainer = document.getElementById(
+        "image-preview-container"
+    );
+
     const previewImage = document.getElementById("image-preview");
+
     const fileNameText = document.getElementById("file-name-text");
 
     if (
@@ -1965,81 +3250,113 @@ function previewFile() {
     const file = fileInput.files && fileInput.files[0];
 
     if (!file) {
+
         clearImage();
+
         return;
+
     }
 
     if (!file.type.startsWith("image/")) {
+
         alert("Please select a valid image.");
+
         clearImage();
+
         return;
+
     }
 
     if (file.size > 10 * 1024 * 1024) {
+
         alert("Image must be smaller than 10 MB.");
+
         clearImage();
+
         return;
+
     }
 
     if (previewImage.dataset.objectUrl) {
+
         URL.revokeObjectURL(previewImage.dataset.objectUrl);
+
     }
 
     const objectUrl = URL.createObjectURL(file);
 
     previewImage.src = objectUrl;
+
     previewImage.dataset.objectUrl = objectUrl;
 
     fileNameText.textContent = file.name;
 
     previewContainer.classList.remove("hidden");
+
     previewContainer.classList.add("flex");
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| CLEAR SELECTED IMAGE
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   18. CLEAR SELECTED IMAGE
+========================================================= */
 
 function clearImage() {
+
     const fileInput = document.getElementById("image-file-input");
-    const previewContainer = document.getElementById("image-preview-container");
+
+    const previewContainer = document.getElementById(
+        "image-preview-container"
+    );
+
     const previewImage = document.getElementById("image-preview");
+
     const fileNameText = document.getElementById("file-name-text");
 
     if (fileInput) {
+
         fileInput.value = "";
+
     }
 
     if (previewImage) {
+
         if (previewImage.dataset.objectUrl) {
+
             URL.revokeObjectURL(previewImage.dataset.objectUrl);
+
             delete previewImage.dataset.objectUrl;
+
         }
 
         previewImage.removeAttribute("src");
+
     }
 
     if (fileNameText) {
+
         fileNameText.textContent = "Selected photo";
+
     }
 
     if (previewContainer) {
+
         previewContainer.classList.add("hidden");
+
         previewContainer.classList.remove("flex");
+
     }
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| DELETE LOCAL CHAT HISTORY
-|--------------------------------------------------------------------------
-| Optional helper. Call clearLocalChat() from a button if you later
-| add a Clear Chat feature.
-*/
+
+/* =========================================================
+   19. CLEAR LOCAL CHAT HISTORY
+========================================================= */
 
 function clearLocalChat() {
+
     const confirmed = confirm(
         "Are you sure you want to delete this conversation from this browser?"
     );
@@ -2051,33 +3368,39 @@ function clearLocalChat() {
     const container = document.getElementById("chat-messages");
 
     if (container) {
+
         container.innerHTML = "";
+
         showWelcomeMessage();
+
     }
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| SCROLL
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   20. SCROLL CHAT
+========================================================= */
 
 function scrollChatToBottom() {
+
     const chatMessages = document.getElementById("chat-messages");
 
     if (!chatMessages) return;
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| CAMERA
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   21. OPEN CAMERA
+========================================================= */
 
 async function openCamera() {
+
     const modal = document.getElementById("camera-modal");
+
     const video = document.getElementById("camera-video");
 
     if (!modal || !video) return;
@@ -2086,64 +3409,108 @@ async function openCamera() {
         !navigator.mediaDevices ||
         !navigator.mediaDevices.getUserMedia
     ) {
-        alert("Camera access is not supported by this browser.");
+
+        alert(
+            "Camera access is not supported by this browser."
+        );
+
         return;
+
     }
 
     try {
+
         cameraStream = await navigator.mediaDevices.getUserMedia({
+
             video: {
                 facingMode: "environment"
             },
+
             audio: false
+
         });
 
         video.srcObject = cameraStream;
 
         modal.classList.remove("hidden");
+
         modal.classList.add("flex");
 
     } catch (error) {
-        console.error("Camera error:", error);
+
+        console.error(
+            "Camera error:",
+            error
+        );
 
         alert(
             "Unable to access the camera. Please check your browser permissions."
         );
+
     }
+
 }
 
+
+/* =========================================================
+   22. CLOSE CAMERA
+========================================================= */
+
 function closeCamera() {
+
     const modal = document.getElementById("camera-modal");
+
     const video = document.getElementById("camera-video");
 
     if (cameraStream) {
+
         cameraStream.getTracks().forEach(track => track.stop());
+
         cameraStream = null;
+
     }
 
     if (video) {
+
         video.srcObject = null;
+
     }
 
     if (modal) {
+
         modal.classList.add("hidden");
+
         modal.classList.remove("flex");
+
     }
+
 }
 
+
+/* =========================================================
+   23. CAPTURE PHOTO
+========================================================= */
+
 function capturePhoto() {
+
     const video = document.getElementById("camera-video");
+
     const canvas = document.getElementById("camera-canvas");
+
     const fileInput = document.getElementById("image-file-input");
 
     if (!video || !canvas || !fileInput) return;
 
     if (!video.videoWidth || !video.videoHeight) {
+
         alert("Camera is not ready.");
+
         return;
+
     }
 
     canvas.width = video.videoWidth;
+
     canvas.height = video.videoHeight;
 
     const context = canvas.getContext("2d");
@@ -2157,17 +3524,25 @@ function capturePhoto() {
     );
 
     canvas.toBlob(function(blob) {
+
         if (!blob) {
+
             alert("Unable to capture photo.");
+
             return;
+
         }
 
         const photoFile = new File(
+
             [blob],
+
             "pet-camera-" + Date.now() + ".jpg",
+
             {
                 type: "image/jpeg"
             }
+
         );
 
         const dataTransfer = new DataTransfer();
@@ -2177,57 +3552,71 @@ function capturePhoto() {
         fileInput.files = dataTransfer.files;
 
         previewFile();
+
         closeCamera();
 
     }, "image/jpeg", 0.92);
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| INITIALIZE
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   24. INITIALIZE CHAT
+========================================================= */
 
 function initializeChat() {
+
     const input = document.getElementById("chat-input");
 
-    /*
-     * Restore browser-stored messages and images.
-     */
     restoreLocalChat();
 
     initializeEnterKey();
 
     if (input) {
+
         adjustHeight(input);
+
     }
 
     /*
-     * IMPORTANT:
-     * Do not add another submit listener here.
-     * Your existing form already has:
+     * The form already uses:
      * onsubmit="handleSend(event)"
      *
-     * Adding a second listener would send the message twice.
+     * Do not add another submit event listener.
+     * Doing so may send messages twice.
      */
 
     scrollChatToBottom();
+
 }
+
+
+/* =========================================================
+   25. DOM READY
+========================================================= */
 
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeChat);
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeChat
+    );
+
 } else {
+
     initializeChat();
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| MOBILE KEYBOARD VIEWPORT
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   26. MOBILE KEYBOARD VIEWPORT
+========================================================= */
 
 if (window.visualViewport) {
+
     window.visualViewport.addEventListener("resize", function() {
+
         const chatMessages = document.getElementById("chat-messages");
 
         if (!chatMessages) return;
@@ -2238,27 +3627,39 @@ if (window.visualViewport) {
             chatMessages.clientHeight;
 
         if (distanceFromBottom < 150) {
+
             requestAnimationFrame(scrollChatToBottom);
+
         }
+
     });
+
 }
 
-/*
-|--------------------------------------------------------------------------
-| CLEANUP
-|--------------------------------------------------------------------------
-*/
+
+/* =========================================================
+   27. CLEANUP
+========================================================= */
 
 window.addEventListener("pagehide", function() {
+
     const previewImage = document.getElementById("image-preview");
 
-    if (previewImage && previewImage.dataset.objectUrl) {
+    if (
+        previewImage &&
+        previewImage.dataset.objectUrl
+    ) {
+
         URL.revokeObjectURL(previewImage.dataset.objectUrl);
+
         delete previewImage.dataset.objectUrl;
+
     }
 
     closeCamera();
+
 });
+
 </script>
 
 {% endblock content %}
