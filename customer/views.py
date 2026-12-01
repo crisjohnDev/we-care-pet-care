@@ -14,26 +14,53 @@ from .sms import notify_vet
 from django.contrib.auth import logout
 from django.contrib import messages
 import re
+from django.urls import reverse
 client = OpenAI()
+
 
 @login_required
 def customer_dashboard(request):
-    session = ChatSession.objects.create(
-        user=request.user,
-        title="New Chat"
+    recent_chats = (
+        ChatSession.objects
+        .filter(
+            user=request.user,
+            messages__isnull=False
+        )
+        .distinct()
+        .order_by("-is_pinned", "-updated_at")
     )
 
-    return redirect("chat_session", session.id)
+    return render(request, "pages/dashboard.html", {
+        "session": None,
+        "messages": [],
+        "recent_chats": recent_chats,
+        "is_new_chat": True,
+    })
+
 
 @login_required
 def new_chat(request):
-    session = ChatSession.objects.create(
-        user=request.user,
-        title="New Chat"
+
+    recent_chats = (
+        ChatSession.objects
+        .filter(
+            user=request.user,
+            messages__isnull=False
+        )
+        .distinct()
+        .order_by("-is_pinned", "-updated_at")
     )
 
-    return redirect("chat_session", session_id=session.id)
-
+    return render(
+        request,
+        "pages/dashboard.html",
+        {
+            "session": None,
+            "messages": [],
+            "recent_chats": recent_chats,
+            "is_new_chat": True,
+        }
+    )
 
 @login_required
 def chat_session(request, session_id):
@@ -185,22 +212,30 @@ def contact_us(request):
 
 @login_required
 @require_POST
-def send_message(request, session_id):
+def send_message(request, session_id=None):
 
     # =========================================================
     # 1. GET CHAT SESSION
     # =========================================================
 
-    try:
-        session = ChatSession.objects.get(
-            id=session_id,
-            user=request.user
-        )
-    except ChatSession.DoesNotExist:
-        return JsonResponse({
-            "success": False,
-            "error": "Chat session not found."
-        }, status=404)
+    session = None
+
+    if session_id is not None:
+
+        try:
+            session = ChatSession.objects.get(
+                id=session_id,
+                user=request.user
+            )
+
+        except ChatSession.DoesNotExist:
+            return JsonResponse({
+                "success": False,
+                "error": "Chat session not found."
+            }, status=404)
+
+    # If session_id is None, this is a new chat.
+    # Do not create a ChatSession yet.
 
     # =========================================================
     # 2. GET CUSTOMER PROFILE
@@ -252,34 +287,77 @@ def send_message(request, session_id):
     # =========================================================
 
     from django.db import transaction
+    from django.utils import timezone
 
     def save_chat_exchange(user_message, assistant_response):
+
+        nonlocal_session = session
 
         try:
             with transaction.atomic():
 
-                # Save the user's message.
+                # Create session only after successful AI processing.
+                if nonlocal_session is None:
+                    nonlocal_session = ChatSession.objects.create(
+                        user=request.user,
+                        title="New Chat"
+                    )
+
+                # Generate title from first message.
+                current_title = (
+                    nonlocal_session.title or ""
+                ).strip()
+
+                if current_title.lower() in ("", "new chat"):
+
+                    if message:
+                        chat_title = " ".join(message.split())
+
+                        if len(chat_title) > 45:
+                            chat_title = (
+                                chat_title[:42].rstrip() + "..."
+                            )
+
+                    elif image:
+                        chat_title = "Dog image analysis"
+
+                    else:
+                        chat_title = "New Chat"
+
+                    nonlocal_session.title = chat_title
+
+                # Save user message.
                 ChatMessage.objects.create(
-                    session=session,
+                    session=nonlocal_session,
                     role="user",
                     message=user_message
                 )
 
-                # Save the AI assistant's response.
+                # Save assistant response.
                 ChatMessage.objects.create(
-                    session=session,
+                    session=nonlocal_session,
                     role="assistant",
                     message=assistant_response
                 )
 
-                # Update the chat session timestamp.
-                session.save(update_fields=["updated_at"])
+                # Update timestamp.
+                nonlocal_session.updated_at = timezone.now()
 
-                print("CHAT EXCHANGE SAVED SUCCESSFULLY.")
+                nonlocal_session.save(
+                    update_fields=["title", "updated_at"]
+                )
+
+            print(
+                "CHAT EXCHANGE SAVED SUCCESSFULLY:",
+                nonlocal_session.id
+            )
+
+            return nonlocal_session
 
         except Exception as exc:
             print("CHAT MESSAGE DATABASE ERROR:", exc)
             raise
+
 
     # =========================================================
     # 4. CALCULATE DOG AGE
@@ -319,30 +397,30 @@ def send_message(request, session_id):
     # This allows the sidebar to display a meaningful title
     # instead of always showing "New Chat".
 
-    current_title = (session.title or "").strip()
+    # current_title = (session.title or "").strip()
 
-    # Only generate a title if this is still a new chat.
-    if current_title.lower() in ("", "new chat"):
+    # # Only generate a title if this is still a new chat.
+    # if current_title.lower() in ("", "new chat"):
 
-        if message:
-            # Use the user's first message as the chat title.
-            # Normalize multiple spaces and line breaks.
-            chat_title = " ".join(message.split())
+    #     if message:
+    #         # Use the user's first message as the chat title.
+    #         # Normalize multiple spaces and line breaks.
+    #         chat_title = " ".join(message.split())
 
-            # Limit the title to 45 characters.
-            if len(chat_title) > 45:
-                chat_title = chat_title[:42].rstrip() + "..."
+    #         # Limit the title to 45 characters.
+    #         if len(chat_title) > 45:
+    #             chat_title = chat_title[:42].rstrip() + "..."
 
-        elif image:
-            # Use a default title for image-only conversations.
-            chat_title = "Dog image analysis"
+    #     elif image:
+    #         # Use a default title for image-only conversations.
+    #         chat_title = "Dog image analysis"
 
-        else:
-            chat_title = "New Chat"
+    #     else:
+    #         chat_title = "New Chat"
 
-        # Save only the title, not the actual message.
-        session.title = chat_title
-        session.save(update_fields=["title", "updated_at"])
+    #     # Save only the title, not the actual message.
+    #     session.title = chat_title
+    #     session.save(update_fields=["title", "updated_at"])
 
     # =========================================================
     # 6. LOAD CONVERSATION HISTORY FROM FRONTEND
@@ -2750,7 +2828,7 @@ numbered steps over dense paragraphs.
         else "Please analyze my uploaded dog image."
     )
 
-    save_chat_exchange(
+    session = save_chat_exchange(
         user_message=user_message_to_save,
         assistant_response=assistant_message
     )
@@ -2765,17 +2843,21 @@ numbered steps over dense paragraphs.
     # 22. RETURN JSON TO FRONTEND
     # =========================================================
 
+
     return JsonResponse({
         "success": True,
         "type": "image" if image_analysis else "text",
         "response": assistant_message,
+
         "emergency": emergency,
         "risk_level": risk_level,
         "reason": reason,
+
         "needs_more_information": needs_more_information,
         "location_question": location_question,
         "follow_up_question": follow_up_question,
         "recommended_action": recommended_action,
+
         "sms_sent": sms_sent,
         "image_analysis": image_analysis,
 
@@ -2784,8 +2866,22 @@ numbered steps over dense paragraphs.
             "phone": VETERINARY_CONTACT_NUMBER,
             "display_phone": VETERINARY_DISPLAY_NUMBER,
             "address": VETERINARY_CLINIC_ADDRESS,
-        }
+        },
+
+        # Session information
+        "session_id": session.id,
+
+        "send_url": reverse(
+            "send_message",
+            kwargs={"session_id": session.id}
+        ),
+
+        "session_url": reverse(
+            "chat_session",
+            kwargs={"session_id": session.id}
+        ),
     })
+
 
 
 @login_required

@@ -20,6 +20,11 @@ urlpatterns = [
         views.chat_session,
         name="chat_session"
     ),
+    path(
+        "chat/new/send/",
+        views.send_message,
+        name="send_new_message"
+    ),
 
     path(
         "chat/<int:session_id>/send/",

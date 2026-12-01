@@ -589,7 +589,14 @@
             <form
                 id="chat-form"
                 class="chat-form flex items-end gap-2"
-                data-send-url="{% url 'send_message' session_id=session.id %}"
+                {% if is_new_chat %}
+                    data-send-url="{% url 'send_new_message' %}"
+                    data-chat-type="new"
+                {% else %}
+                    data-send-url="{% url 'send_message' session_id=session.id %}"
+                    data-chat-type="existing"
+                    data-session-id="{{ session.id }}"
+                {% endif %}
                 onsubmit="handleSend(event)"
                 enctype="multipart/form-data"
             >
@@ -737,20 +744,41 @@ function saveLocalMessages(messages) {
     }
 }
 
+// =====================================================
+// SAVE ONE MESSAGE TO LOCAL STORAGE
+// =====================================================
 function saveLocalMessage(messageData) {
+
+    // Get the message text and remove unnecessary spaces.
+    const message = (messageData.message || "").trim();
+
+    // Get the uploaded image, if available.
+    const image = messageData.image || null;
+
+    // Do not save an empty message without an image.
+    if (!message && !image) {
+        console.log("Empty message ignored.");
+        return false;
+    }
+
+    // Get existing messages.
     const messages = getLocalMessages();
 
-    messages.push({
+    // Create a new message object.
+    const newMessage = {
         id: Date.now() + "_" + Math.random().toString(36).slice(2),
         role: messageData.role,
-        message: messageData.message || "",
-        image: messageData.image || null,
+        message: message,
+        image: image,
         timestamp: new Date().toISOString()
-    });
+    };
 
-    saveLocalMessages(messages);
+    // Add the new message.
+    messages.push(newMessage);
+
+    // Save messages to local storage.
+    return saveLocalMessages(messages);
 }
-
 /*
 |--------------------------------------------------------------------------
 | CSRF
@@ -1409,11 +1437,13 @@ async function handleSend(event) {
             ? fileInput.files[0]
             : null;
 
+    // Do not send an empty message.
     if (!message && !selectedFile) {
         input.focus();
         return;
     }
 
+    // Get the current Django endpoint.
     const sendUrl = form.dataset.sendUrl;
 
     if (!sendUrl) {
@@ -1423,20 +1453,11 @@ async function handleSend(event) {
 
     /*
     |--------------------------------------------------------------------------
-    | 1. GET PREVIOUS CONVERSATION BEFORE SAVING CURRENT MESSAGE
+    | 1. GET PREVIOUS CONVERSATION
     |--------------------------------------------------------------------------
     |
-    | Your localStorage structure uses:
-    | {
-    |     role: "user" or "assistant",
-    |     message: "message text"
-    | }
-    |
-    | Django expects:
-    | {
-    |     role: "user" or "assistant",
-    |     content: "message text"
-    | }
+    | Get the conversation before saving the current message.
+    | This prevents sending the current message twice.
     |
     */
 
@@ -1468,14 +1489,7 @@ async function handleSend(event) {
 
     const formData = new FormData(form);
 
-    /*
-     * THIS IS THE MISSING PART.
-     * Send previous messages to Django.
-     *
-     * Do not include the current message here.
-     * Django already appends the current message itself.
-     */
-
+    // Send previous conversation messages to Django.
     formData.set(
         "conversation_history",
         JSON.stringify(conversationHistory)
@@ -1495,7 +1509,12 @@ async function handleSend(event) {
     chatIsSending = true;
 
     sendButton.disabled = true;
-    sendButton.classList.add("opacity-60", "cursor-not-allowed");
+
+    sendButton.classList.add(
+        "opacity-60",
+        "cursor-not-allowed"
+    );
+
     sendButton.setAttribute("aria-busy", "true");
 
     let localImage = null;
@@ -1504,7 +1523,7 @@ async function handleSend(event) {
 
         /*
         |--------------------------------------------------------------------------
-        | 4. COMPRESS IMAGE FOR LOCAL STORAGE
+        | 4. COMPRESS IMAGE
         |--------------------------------------------------------------------------
         */
 
@@ -1514,12 +1533,8 @@ async function handleSend(event) {
 
         /*
         |--------------------------------------------------------------------------
-        | 5. SAVE CURRENT USER MESSAGE LOCALLY
+        | 5. SAVE USER MESSAGE LOCALLY
         |--------------------------------------------------------------------------
-        |
-        | The conversationHistory above was captured before this step.
-        | Therefore, the current message will not be duplicated.
-        |
         */
 
         saveLocalMessage({
@@ -1530,11 +1545,12 @@ async function handleSend(event) {
 
         /*
         |--------------------------------------------------------------------------
-        | 6. CLEAR COMPOSER
+        | 6. CLEAR MESSAGE INPUT
         |--------------------------------------------------------------------------
         */
 
         input.value = "";
+
         adjustHeight(input);
 
         /*
@@ -1543,13 +1559,17 @@ async function handleSend(event) {
         |--------------------------------------------------------------------------
         */
 
-        appendMessage("user", message, localImage);
+        appendMessage(
+            "user",
+            message,
+            localImage
+        );
 
         clearImage();
 
         /*
         |--------------------------------------------------------------------------
-        | 8. THINKING INDICATOR
+        | 8. DISPLAY THINKING INDICATOR
         |--------------------------------------------------------------------------
         */
 
@@ -1610,7 +1630,125 @@ async function handleSend(event) {
 
             /*
             |--------------------------------------------------------------------------
-            | 12. GET ASSISTANT RESPONSE
+            | 12. HANDLE NEWLY CREATED CHAT SESSION
+            |--------------------------------------------------------------------------
+            |
+            | When the user sends their first message in a New Chat,
+            | Django should return:
+            |
+            | data.session_id
+            | data.send_url
+            | data.session_url
+            |
+            | Update the form endpoint so future messages use the
+            | newly created session.
+            |
+            */
+
+            if (
+                data.session_id &&
+                data.send_url
+            ) {
+
+                // Get the old localStorage key before changing the URL.
+                const oldStorageKey = getChatStorageKey();
+
+                // Update the Django endpoint.
+                form.dataset.sendUrl = data.send_url;
+
+                // Mark this form as an existing chat.
+                form.dataset.chatType = "existing";
+
+                // Store the newly created session ID.
+                form.dataset.sessionId = data.session_id;
+
+                /*
+                |--------------------------------------------------------------------------
+                | 12.1 MIGRATE LOCALSTORAGE
+                |--------------------------------------------------------------------------
+                |
+                | The old storage key was based on the New Chat endpoint.
+                | The new key is based on the existing session endpoint.
+                |
+                | Copy the conversation to the new key so it remains
+                | available after reloading the page.
+                |
+                */
+
+                const newStorageKey = getChatStorageKey();
+
+                if (
+                    oldStorageKey &&
+                    newStorageKey &&
+                    oldStorageKey !== newStorageKey
+                ) {
+
+                    try {
+
+                        const oldMessages = JSON.parse(
+                            localStorage.getItem(oldStorageKey) || "[]"
+                        );
+
+                        const existingNewMessages = JSON.parse(
+                            localStorage.getItem(newStorageKey) || "[]"
+                        );
+
+                        const mergedMessages = [
+                            ...existingNewMessages,
+                            ...oldMessages
+                        ];
+
+                        localStorage.setItem(
+                            newStorageKey,
+                            JSON.stringify(mergedMessages)
+                        );
+
+                        // Remove the temporary New Chat storage.
+                        localStorage.removeItem(oldStorageKey);
+
+                        console.log(
+                            "Chat localStorage migrated:",
+                            oldStorageKey,
+                            "=>",
+                            newStorageKey
+                        );
+
+                    } catch (storageError) {
+
+                        console.error(
+                            "Unable to migrate chat localStorage:",
+                            storageError
+                        );
+
+                    }
+                }
+
+                /*
+                |--------------------------------------------------------------------------
+                | 12.2 UPDATE BROWSER URL
+                |--------------------------------------------------------------------------
+                */
+
+                if (data.session_url) {
+
+                    window.history.replaceState(
+                        {},
+                        "",
+                        data.session_url
+                    );
+
+                }
+
+                console.log(
+                    "New chat session created:",
+                    data.session_id
+                );
+
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | 13. GET ASSISTANT RESPONSE
             |--------------------------------------------------------------------------
             */
 
@@ -1622,7 +1760,7 @@ async function handleSend(event) {
 
             /*
             |--------------------------------------------------------------------------
-            | 13. PROCESS BREED ANALYSIS
+            | 14. PROCESS BREED ANALYSIS
             |--------------------------------------------------------------------------
             */
 
@@ -1642,8 +1780,12 @@ async function handleSend(event) {
 
             /*
             |--------------------------------------------------------------------------
-            | 14. SAVE ASSISTANT RESPONSE LOCALLY
+            | 15. SAVE ASSISTANT RESPONSE LOCALLY
             |--------------------------------------------------------------------------
+            |
+            | If a new session was created, this now saves using
+            | the updated session storage key.
+            |
             */
 
             saveLocalMessage({
@@ -1655,7 +1797,7 @@ async function handleSend(event) {
 
             /*
             |--------------------------------------------------------------------------
-            | 15. DISPLAY ASSISTANT RESPONSE
+            | 16. DISPLAY ASSISTANT RESPONSE
             |--------------------------------------------------------------------------
             */
 
@@ -1668,7 +1810,16 @@ async function handleSend(event) {
 
         } catch (error) {
 
-            console.error("Chat request error:", error);
+            /*
+            |--------------------------------------------------------------------------
+            | REQUEST ERROR
+            |--------------------------------------------------------------------------
+            */
+
+            console.error(
+                "Chat request error:",
+                error
+            );
 
             if (thinkingRow) {
                 thinkingRow.remove();
@@ -1684,12 +1835,25 @@ async function handleSend(event) {
                 image: null
             });
 
-            appendMessage("assistant", errorMessage);
+            appendMessage(
+                "assistant",
+                errorMessage
+            );
+
         }
 
     } catch (error) {
 
-        console.error("Chat processing error:", error);
+        /*
+        |--------------------------------------------------------------------------
+        | GENERAL PROCESSING ERROR
+        |--------------------------------------------------------------------------
+        */
+
+        console.error(
+            "Chat processing error:",
+            error
+        );
 
         alert(
             error.message ||
@@ -1700,7 +1864,7 @@ async function handleSend(event) {
 
         /*
         |--------------------------------------------------------------------------
-        | 16. RESTORE SEND BUTTON
+        | 17. RESTORE SEND BUTTON
         |--------------------------------------------------------------------------
         */
 
@@ -1718,6 +1882,7 @@ async function handleSend(event) {
         input.focus();
 
         scrollChatToBottom();
+
     }
 }
 
